@@ -1,0 +1,69 @@
+name: Sync Art Club ReactEdge Artifacts
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment: reactedge
+
+    env:
+      SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
+      SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        env:
+          SSH_KEY: ${{ secrets.WIDGET_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync ReactEdge artifacts
+        run: |
+          artifact_list=$(mktemp)
+          trap 'rm -f "$artifact_list"' EXIT
+
+          python3 - > "$artifact_list" <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("reactedge")
+          # The frontend imports this store directly, independently of the deployment name.
+          site = root / "trader"
+          if not (site / "registry.json").is_file():
+              raise SystemExit(f"Missing ReactEdge registry in {site}")
+          source = site / "release/source"
+          artifacts = [site / "registry.json", *source.glob("react-shared@*.iife.js")]
+          widgets = set()
+          for manifest_path in sorted((site / "manifests").glob("*.json")):
+              manifest = json.loads(manifest_path.read_text())
+              widgets.add(manifest.get("widget") or manifest_path.stem)
+              artifacts.extend([manifest_path, site / "ssr" / manifest_path.stem])
+
+          for widget in sorted(widgets):
+              release = source / widget
+              if not (release / "index.js").is_file():
+                  raise SystemExit(f"Missing ReactEdge module for {widget}: {release}/index.js")
+              artifacts.extend([release, site / "contracts" / widget, site / "assets" / widget])
+
+          for artifact in artifacts:
+              if artifact.exists():
+                  print(artifact.relative_to(root))
+          PY
+
+          rsync -avz --recursive --no-owner --no-group \
+            --files-from="$artifact_list" \
+            --exclude='.git' \
+            --exclude='.env*' \
+            --exclude='node_modules/' \
+            reactedge/ "$SSH_USER@$SSH_HOST:/var/www/art-club/reactedge/"

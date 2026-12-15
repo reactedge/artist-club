@@ -31,6 +31,16 @@
   }
 }
 
+@media (min-width: 769px) and (max-width: 900px) {
+  .tc-home .reactedge-megamenu .megamenu {
+    gap: 16px;
+  }
+
+  .tc-home > header > nav[aria-label="Main"] {
+    gap: 18px;
+  }
+}
+
 @media (max-width: 768px) {
   .tc-home > header > nav {
     gap: 12px;

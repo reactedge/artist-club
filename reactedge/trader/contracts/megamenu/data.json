@@ -83,5 +83,11 @@
         "children": []
       }
     ]
+  },
+  {
+    "id": "contact",
+    "label": "Contact",
+    "url": "/contact",
+    "children": []
   }
 ]

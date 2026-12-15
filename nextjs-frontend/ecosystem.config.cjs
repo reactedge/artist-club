@@ -1,14 +1,14 @@
 module.exports = {
     apps: [
         {
-            name: "trader-frontend",
-            cwd: "/var/www/trader/nextjs-frontend",
+            name: "art-club-frontend",
+            cwd: "/var/www/art-club/nextjs-frontend",
             script: "pnpm",
             interpreter: "none",
             args: "start",
             env: {
                 NODE_ENV: "production",
-                PORT: 3005,
+                PORT: 3006,
             },
         },
     ],
