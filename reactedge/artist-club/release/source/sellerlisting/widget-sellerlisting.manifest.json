@@ -1,8 +1,8 @@
 {
   "widget": "sellerlisting",
   "version": "0.0.4",
-  "hash": "sha256-5Y0P/nD8PbsC8FFBEYrjCJnDG+f3h73wlPe0a1ig5F0=",
+  "hash": "sha256-JcQ5cm7GcjIDOiwwTLdtF58FLgKUGB33SOEcvxEJaZY=",
   "cssFilename": "widget-sellerlisting.css",
-  "filename": "widget-sellerlisting@0.0.4.iife.js",
-  "built_at": "2026-12-15T12:07:32.899Z"
+  "filename": "index.js",
+  "built_at": "2026-12-15T16:29:23.090Z"
 }

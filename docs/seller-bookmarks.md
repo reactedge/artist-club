@@ -1,6 +1,6 @@
 # Seller bookmarks
 
-Artist Club stores artist IDs under `artist-club:saved` in local storage, separately from `trader-club:saved`. The homepage uses the full catalogue in `reactedge/trader/manifests/artistfinder.json`.
+Artist Club stores artist IDs under `artist-club:saved` in local storage, separately from `trader-club:saved`. The homepage uses the full catalogue in `reactedge/artist-club/manifests/artistfinder.json`.
 Keep IDs stable and unique across catalogue updates. IDs must not contain
 `|`, which separates entries. The directory also reads older website URL
 entries and converts them on the next change.

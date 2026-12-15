@@ -39,7 +39,7 @@ jobs:
 
           root = Path("reactedge")
           # The frontend imports this store directly, independently of the deployment name.
-          site = root / "trader"
+          site = root / "artist-club"
           if not (site / "registry.json").is_file():
               raise SystemExit(f"Missing ReactEdge registry in {site}")
           source = site / "release/source"

@@ -1,9 +1,14 @@
 # ReactEdge in Art Club
 
-The Next.js frontend defaults to the `trader` store in `next.config.ts`.
+The Next.js frontend uses the `artist-club` store in `next.config.ts`.
 The directory uses the `sellerfinder` and `sellerlisting` widgets from
-`reactedge/trader`. The layout supplies browser integrations through
+`reactedge/artist-club`. The layout supplies browser integrations through
 `ReactEdgeProvider`.
+
+In ReactEdge, set `PHP_ENV=0` for the `artist-club` target and its orchestrator.
+The homepage uses `artistfinder` and `artistlisting` as instances of `sellerfinder`
+and `sellerlisting`. Keep both instances in the registry with their `artists.json`
+contracts when rebuilding the workspace.
 
 ## Run locally
 
@@ -29,11 +34,10 @@ succeed before the frontend builds on the server.
 The deployment root is `/var/www/art-club`. Provision the root and server
 environment files before the first release. PM2 runs `art-club-contact-api`
 from `contact-api` and `art-club-frontend` from `nextjs-frontend` on port 3005.
-Keep the ReactEdge store name as `trader` to match the frontend imports.
 
-The sync job reads `reactedge/trader/manifests` and transfers the registry,
+The sync job reads `reactedge/artist-club/manifests` and transfers the registry,
 shared runtime, manifests, SSR output and corresponding widget releases,
-contracts and assets under `/var/www/art-club/reactedge/trader`. Each referenced
+contracts and assets under `/var/www/art-club/reactedge/artist-club`. Each referenced
 widget needs a `release/source/<widget>/index.js` module. The browser IIFE
 alone cannot supply the adapter's named `Widget` export. Commit the matching
 module and styles with each new manifest. Rebuild the frontend to refresh

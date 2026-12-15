@@ -1,5 +1,5 @@
 import { TypographH1 } from "@/components/ui/advanced/typography";
-import contact from "../../../reactedge/trader/contracts/contactus/default.json";
+import contact from "../../../reactedge/artist-club/contracts/contactus/default.json";
 import ContactForm from "./ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";

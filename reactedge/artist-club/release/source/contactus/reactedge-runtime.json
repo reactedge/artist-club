@@ -8,13 +8,10 @@
     },
     "googleMaps": {
       "apiKey": "AIzaSyBXDMg2bxjoLBCi7HwS_3WyHpYYOcjX3iY"
-    },
-    "cloudflare": {
-      "siteKey": "0x4AAAAAACIE8OqQC3iwDaZh"
     }
   },
   "context": {
-    "storeCode": "trader",
+    "storeCode": "artist-club",
     "sku": "WJ12",
     "category": "tops-men"
   }

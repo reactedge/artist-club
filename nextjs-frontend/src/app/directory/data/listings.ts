@@ -1,5 +1,5 @@
 import { Hammer, House, MapPin, PaintRoller, Trees, Wrench, Zap } from "lucide-react";
-import manifest from "../../../../../reactedge/trader/manifests/sellerfinder.json";
+import manifest from "../../../../../reactedge/artist-club/manifests/sellerfinder.json";
 
 const icons: Record<string, typeof Wrench> = {
   Plumbers: Wrench,

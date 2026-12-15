@@ -4,7 +4,7 @@
 * version: 0.0.4
 * repository: git@github.com:reactedge/widget-sellerlisting.git
 * tag: unknown
-* commit: 3cd6cc3164bb9107baa4a1504264a8c124d7d7ed
+* commit: 43d365f696941b5936b52eb092894e36b23295ba
 * dirty: true
 */
 import { createContext as e, useContext as t, useEffect as n, useId as r, useState as i } from "react";
@@ -4079,39 +4079,35 @@ var Q = X().trim().min(1), Js = as({ sellers: rs(as({
 	specialities: [.../* @__PURE__ */ new Set([e, ...t ?? []])]
 }))).refine((e) => new Set(e.map((e) => e.id)).size === e.length) });
 // src/hooks/useSellerResults.ts
-function Ys(e, t) {
-	if (!t) return [...new Set(e.flatMap((e) => e.specialities))].sort((e, t) => e.localeCompare(t)).map((e) => ({
-		name: e,
-		description: ""
-	}));
-	let n = /* @__PURE__ */ new Map();
-	for (let { category: t, specialities: r } of e) {
-		let e = n.get(t) ?? /* @__PURE__ */ new Set();
-		for (let n of r) n !== t && e.add(n);
-		n.set(t, e);
+function Ys(e) {
+	let t = /* @__PURE__ */ new Map();
+	for (let { category: n, specialities: r } of e) {
+		let e = t.get(n) ?? /* @__PURE__ */ new Set();
+		for (let t of r) t !== n && e.add(t);
+		t.set(n, e);
 	}
-	return [...n].sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => ({
+	return [...t].sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => ({
 		name: e,
 		description: [...t].sort((e, t) => e.localeCompare(t)).join(" · ")
 	}));
 }
-function Xs(e) {
-	let [t, r] = i(null), [a, o] = i("");
+function Xs() {
+	let [e, t] = i(null), [r, a] = i("");
 	n(() => {
 		function e(e) {
 			if (!(e instanceof CustomEvent)) return;
-			let t = Js.safeParse(e.detail);
-			t.success && (r(t.data.sellers), o(""));
+			let n = Js.safeParse(e.detail);
+			n.success && (t(n.data.sellers), a(""));
 		}
 		return window.addEventListener("reactedge:seller-results", e), window.dispatchEvent(new CustomEvent("reactedge:request-seller-results")), () => window.removeEventListener("reactedge:seller-results", e);
 	}, []);
-	let s = t ?? [], c = Ys(s, e), l = a ? s.filter((t) => e ? t.category === a : t.specialities.includes(a)) : s;
+	let o = e ?? [], s = Ys(o), c = r ? o.filter((e) => e.category === r) : o;
 	return {
-		waiting: t === null,
-		visible: l,
-		choices: c,
-		selected: a,
-		select: o
+		waiting: e === null,
+		visible: c,
+		choices: s,
+		selected: r,
+		select: a
 	};
 }
 // src/components/WidgetSellerlisting/SellerCard.tsx
@@ -4211,13 +4207,13 @@ function ec({ titleId: e, choices: t, selected: n, select: r, vertical: i }) {
 					"aria-hidden": "true",
 					children: /* @__PURE__ */ a("path", { d: $s(t) })
 				}),
-				i ? /* @__PURE__ */ o("span", {
+				/* @__PURE__ */ o("span", {
 					className: "categoryLabel",
-					children: [t || "All categories", s && /* @__PURE__ */ a("small", {
+					children: [t || (i ? "All categories" : "All trades"), s && /* @__PURE__ */ a("small", {
 						id: `${e}-detail-${c}`,
 						children: s
 					})]
-				}) : t || "All trades",
+				}),
 				i && /* @__PURE__ */ a("span", {
 					"aria-hidden": "true",
 					children: "↗"
@@ -4231,7 +4227,7 @@ function tc(e, t) {
 	return e ? "Search to see matching traders." : t ? t === 1 ? "1 seller" : `${t} sellers` : "No sellers found.";
 }
 function nc({ config: e }) {
-	let t = r(), n = Ks(), i = e.data.theme === "vertical", { waiting: s, visible: c, choices: l, selected: u, select: d } = Xs(i);
+	let t = r(), n = Ks(), i = e.data.theme === "vertical", { waiting: s, visible: c, choices: l, selected: u, select: d } = Xs();
 	return /* @__PURE__ */ o("section", {
 		className: "listing",
 		"data-theme": e.data.theme,

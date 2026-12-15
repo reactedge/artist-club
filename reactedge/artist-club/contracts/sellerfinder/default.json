@@ -1,165 +1,152 @@
 {
   "data": {
-    "mapTheme": "artist",
+    "mapTheme": "tradesman",
     "showListing": false,
+    "collapsedListingLabel": "Demo traders on the map",
     "sellers": [
       {
-        "id": "artist-nell-harrow",
-        "name": "Nell Harrow",
-        "category": "Painting",
+        "id": "southern-cross-solar",
+        "name": "Southern Cross Solar Ltd",
+        "category": "Electricians",
+        "lat": 50.7382,
+        "lng": -1.9945,
+        "description": "Solar PV and battery storage installation for homes and businesses across Dorset",
+        "website": "https://scsolarltd.co.uk/",
         "categories": [
-          "Watercolour",
-          "Gouache"
-        ],
-        "lat": 50.713,
-        "lng": -1.987,
-        "description": "Nell paints the fishing boats on Poole Quay in watercolour, adding touches of gouache for the glint of light on the water."
+          "Solar panels",
+          "Battery storage"
+        ]
       },
       {
-        "id": "artist-theo-ashby",
-        "name": "Theo Ashby",
-        "category": "Ceramics",
-        "categories": [
-          "Pottery",
-          "Porcelain",
-          "Stoneware"
-        ],
-        "lat": 50.724,
-        "lng": -1.948,
-        "description": "Theo throws stoneware jugs and porcelain bowls, mixing glazes to match the blues and greens of Parkstone Bay."
-      },
-      {
-        "id": "artist-iris-vale",
-        "name": "Iris Vale",
-        "category": "Printmaking",
-        "categories": [
-          "Engraving",
-          "Lithography",
-          "Linocut"
-        ],
-        "lat": 50.738,
-        "lng": -2.015,
-        "description": "Iris makes linocuts, engravings and lithographs from sketches of wading birds on the Holes Bay mudflats."
-      },
-      {
-        "id": "artist-rowan-bell",
-        "name": "Rowan Bell",
-        "category": "Sculpture",
-        "categories": [
-          "Bronze",
-          "Wood",
-          "Stone",
-          "Metal"
-        ],
-        "lat": 50.752,
-        "lng": -1.99,
-        "description": "Rowan carves fallen wood and stone in Broadstone, pairing them with metalwork and small bronze casts of seed pods."
-      },
-      {
-        "id": "artist-mara-fen",
-        "name": "Mara Fen",
-        "category": "Textile art",
-        "categories": [
-          "Embroidery",
-          "Weaving",
-          "Tapestry"
-        ],
+        "id": "wesley-hayman",
+        "name": "Wesley Hayman",
+        "category": "Plumbers",
         "lat": 50.72,
+        "lng": -2.01,
+        "description": "Plumber based in Hamworthy, Poole",
+        "categories": [
+          "General plumbing",
+          "Leak repairs",
+          "Tap and toilet repairs",
+          "Bathroom installations"
+        ]
+      },
+      {
+        "id": "demo-trader-01",
+        "website": "https://example.com/#demo-trader-01",
+        "name": "Demo Plumbing",
+        "category": "Plumbers",
+        "lat": 50.72,
+        "lng": -1.92,
+        "description": "Example service for fitting bathrooms and replacing boilers.",
+        "categories": [
+          "Bathrooms",
+          "Kitchens",
+          "Boilers",
+          "Central heating"
+        ]
+      },
+      {
+        "id": "demo-trader-02",
+        "website": "https://example.com/#demo-trader-02",
+        "name": "Demo Electrical",
+        "category": "Electricians",
+        "lat": 50.77,
+        "lng": -1.9,
+        "description": "Example service for adding sockets and upgrading home lighting.",
+        "categories": [
+          "Rewiring",
+          "Sockets",
+          "Lighting",
+          "Electrical fault finding"
+        ]
+      },
+      {
+        "id": "demo-trader-03",
+        "website": "https://example.com/#demo-trader-03",
+        "name": "Demo Solar",
+        "category": "Electricians",
+        "lat": 50.75,
+        "lng": -1.96,
+        "description": "Example service for fitting rooftop panels and home batteries.",
+        "categories": [
+          "Solar panels",
+          "Battery storage"
+        ]
+      },
+      {
+        "id": "demo-trader-04",
+        "website": "https://example.com/#demo-trader-04",
+        "name": "Demo Carpentry",
+        "category": "Carpenters",
+        "lat": 50.76,
+        "lng": -2.02,
+        "description": "Example service for building timber sheds and custom shelving.",
+        "categories": [
+          "Outbuildings",
+          "Carpentry",
+          "Woodwork"
+        ]
+      },
+      {
+        "id": "demo-trader-05",
+        "website": "https://example.com/#demo-trader-05",
+        "name": "Demo Roofing",
+        "category": "Roofers",
+        "lat": 50.73,
         "lng": -1.88,
-        "description": "Mara weaves tapestries inspired by Westbourne gardens and picks out individual petals in embroidery."
+        "description": "Example service for replacing damaged tiles and repairing roofs.",
+        "categories": [
+          "Pitched roofs",
+          "Slating",
+          "Tiling",
+          "Leadwork"
+        ]
       },
       {
-        "id": "artist-kit-linden",
-        "name": "Kit Linden",
-        "category": "Photography",
+        "id": "demo-trader-06",
+        "website": "https://example.com/#demo-trader-06",
+        "name": "Demo Decorating",
+        "category": "Decorators",
+        "lat": 50.78,
+        "lng": -1.99,
+        "description": "Example service for preparing walls and painting interiors.",
         "categories": [
-          "Landscape",
-          "Portrait",
-          "Wildlife"
-        ],
-        "lat": 50.69,
-        "lng": -1.941,
-        "description": "Kit photographs the shifting shoreline and wildlife at Sandbanks, alongside portraits of the winter swimmers."
+          "Painting",
+          "Spray finishes",
+          "Dustless sanding"
+        ]
       },
       {
-        "id": "artist-ada-moss",
-        "name": "Ada Moss",
-        "category": "Painting",
+        "id": "demo-trader-07",
+        "website": "https://example.com/#demo-trader-07",
+        "name": "Demo Landscaping",
+        "category": "Landscapers",
+        "lat": 50.74,
+        "lng": -2.03,
+        "description": "Example service for redesigning gardens and laying paths.",
         "categories": [
-          "Oil",
-          "Acrylic"
-        ],
-        "lat": 50.735,
-        "lng": -1.902,
-        "description": "Ada sketches Branksome musicians in acrylic during rehearsals, then develops the studies into oil portraits."
-      },
-      {
-        "id": "artist-elsie-reed",
-        "name": "Elsie Reed",
-        "category": "Drawing",
-        "categories": [
-          "Pencil",
-          "Charcoal",
-          "Pastel",
-          "Ink"
-        ],
-        "lat": 50.727,
-        "lng": -1.974,
-        "description": "Elsie draws the old trees in Poole Park in pencil and charcoal, using ink and pastel to pick out the birds in their branches."
-      },
-      {
-        "id": "artist-finn-mercer",
-        "name": "Finn Mercer",
-        "category": "Digital art",
-        "categories": [
-          "Illustration",
-          "Digital painting"
-        ],
-        "lat": 50.731,
-        "lng": -1.921,
-        "description": "Finn turns sketches of the shops and cafés on Ashley Road into digital paintings and illustrated neighbourhood maps."
-      },
-      {
-        "id": "artist-clara-wren",
-        "name": "Clara Wren",
-        "category": "Glass art",
-        "categories": [
-          "Stained glass",
-          "Fused glass"
-        ],
-        "lat": 50.707,
-        "lng": -2.018,
-        "description": "Clara makes stained glass windows and fused glass panels that catch the changing colours of the sky over Hamworthy."
-      },
-      {
-        "id": "artist-jude-ellis",
-        "name": "Jude Ellis",
-        "category": "Mixed media",
-        "categories": [
-          "Collage",
-          "Assemblage"
-        ],
-        "lat": 50.748,
-        "lng": -1.953,
-        "description": "Jude layers old bus tickets and maps into collages, then builds small assemblages from discarded objects found around Canford Heath."
+          "Garden design",
+          "Patios",
+          "Paving",
+          "Fencing",
+          "Decking"
+        ]
       }
     ],
     "defaultCenter": {
-      "lat": 50.722,
-      "lng": -1.947
+      "lat": 50.75,
+      "lng": -1.95
     },
     "zoom": 11,
     "country": "gb"
   },
   "translations": {
-    "Loading map…": "Loading artist map…",
-    "%1 seller found": "%1 artist found",
-    "%1 sellers found": "%1 artists found",
-    "No sellers found within the selected distance.": "No artists found within the selected distance.",
-    "Sellers Found": "Artists found",
-    "Business speciality": "Art form or medium",
-    "All specialities": "All art forms",
-    "Filter results by speciality": "Filter artists by art form or medium"
+    "Loading map…": "Loading trader map…",
+    "%1 seller found": "%1 demo trader found",
+    "%1 sellers found": "%1 demo traders found",
+    "No sellers found within the selected distance.": "No traders found within the selected distance.",
+    "Sellers Found": "Traders Found"
   },
   "integration": {
     "requires": [

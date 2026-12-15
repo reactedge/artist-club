@@ -19,5 +19,35 @@
     "ssr": {
       "strategy": "static"
     }
+  },
+  "artistfinder": {
+    "widget": "sellerfinder",
+    "active": true,
+    "contract": "artists.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "artistlisting": {
+    "widget": "sellerlisting",
+    "active": true,
+    "contract": "artists.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "megamenu": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "categoryfaq": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
   }
 }
