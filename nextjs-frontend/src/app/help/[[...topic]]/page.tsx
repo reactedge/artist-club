@@ -1,12 +1,9 @@
 import { TypographH1 } from "@/components/ui/advanced/typography";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FooterBanner from "@/app/Home/FooterBanner";
-import InfoPage from "@/app/directory/components/InfoPage";
 import Faq from "@/components/faq/Faq";
 import { helpTopics } from "@/lib/help";
 import { pageMetadata } from "@/lib/page-metadata";
-import "@/styles/artist-home.css";
 
 type HelpProps = { params: Promise<{ topic?: string[] }> };
 
@@ -31,7 +28,7 @@ export async function generateMetadata({ params }: HelpProps) {
 export default async function HelpPage({ params }: HelpProps) {
   const current = await currentTopic(params);
   return (
-    <InfoPage banner={<FooterBanner />}>
+    <>
       <div className="tc-copy">
         <TypographH1>Help <span>&amp;</span> Guide</TypographH1>
         <nav className="help-topics" aria-label="FAQ topics">
@@ -43,6 +40,6 @@ export default async function HelpPage({ params }: HelpProps) {
         </nav>
       </div>
       <Faq title={current.label} entityId={current.id} />
-    </InfoPage>
+    </>
   );
 }

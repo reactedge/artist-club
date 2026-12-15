@@ -47,7 +47,7 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
 }
 .tc-home footer a:hover,
 .tc-info a:hover,
-.tc-content-card a {
+.tc-policy a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }

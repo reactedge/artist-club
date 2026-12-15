@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function FooterBanner() {
+export default function FooterBanner({ href = "/#artists" }: { href?: string }) {
   return (
     <section className="artist-local" id="local" aria-labelledby="local-title">
       <div className="artist-wrap artist-local__inner">
@@ -14,7 +14,7 @@ export default function FooterBanner() {
           Discover who made the work and where they create. Visit local workshops, save
           artists you want to return to, and bring the right mix of skills together for a project.
         </p>
-        <Link href="/#artists" className="artist-local__link">
+        <Link href={href} className="artist-local__link">
           Start with an art form{" "}
           <span aria-hidden="true">↗</span>
         </Link>

@@ -22,27 +22,20 @@
   align-items: center;
   gap: 8px;
 }
-.tc-info .tc-content-card {
-  --card-spacing: clamp(20px, 3vw, 40px);
-  min-width: 0;
-  background: white;
-  color: inherit;
-  font-size: 16px;
+.tc-policy {
+  padding: clamp(18px, 3vw, 32px);
   line-height: 1.6;
-  border-radius: 16px;
-  border-top: 4px solid var(--tc-accent);
-  box-shadow: 0 6px 22px var(--tc-shadow);
 }
-.tc-policy h2 {
+.tc-policy h3 {
   color: var(--tc-text);
   font-size: 24px;
   font-weight: 720;
   margin-bottom: 8px;
 }
-.tc-policy h2:not(:first-child) {
+.tc-policy h3:not(:first-child) {
   margin-top: 26px;
 }
-.tc-content-card p {
+.tc-policy p {
   color: var(--tc-muted);
 }
 .tc-note {

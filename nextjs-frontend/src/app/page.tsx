@@ -23,7 +23,7 @@ export default function Home() {
         <main className="artist-page">
           <Intro />
           <ArtistListing />
-          <FooterBanner />
+          <FooterBanner href="/contact" />
         </main>
       </DirectoryProvider>
       <SiteFooter />
