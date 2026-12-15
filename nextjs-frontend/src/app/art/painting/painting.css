@@ -1,0 +1,361 @@
+.painting-page {
+    background: var(--artist-paper);
+}
+
+.painting-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 18px 10px;
+    color: var(--tc-muted);
+    font-size: 12px;
+}
+
+.painting-breadcrumbs a {
+    color: var(--tc-text);
+    text-decoration-color: var(--tc-accent);
+    text-underline-offset: 3px;
+}
+
+.painting-hero {
+    padding-block: 36px 82px;
+    background: linear-gradient(125deg, var(--artist-paper), color-mix(in srgb, var(--artist-paper) 91%, var(--artist-clay)));
+}
+
+.painting-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(42px, 7vw, 110px);
+    align-items: center;
+}
+
+.painting-hero h1,
+.painting-mediums h2,
+.painting-people h2 {
+    margin: 0;
+    color: var(--artist-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 76px;
+    font-weight: 500;
+    line-height: 0.98;
+}
+
+.painting-hero h1 span,
+.painting-mediums h2 em,
+.painting-people h2 em {
+    color: var(--artist-clay);
+    font-weight: 500;
+}
+
+.painting-hero__copy > p:not(.artist-eyebrow, .painting-hero__note) {
+    max-width: 440px;
+    margin: 24px 0;
+    color: var(--tc-muted);
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.painting-hero__note {
+    margin: 16px 0 0;
+    color: var(--tc-muted);
+    font-size: 12px;
+}
+
+.painting-hero__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.06;
+    margin: 0;
+    background: color-mix(in srgb, var(--artist-paper) 88%, var(--artist-ink));
+    box-shadow: 12px 12px 0 color-mix(in srgb, var(--artist-paper) 82%, var(--artist-ink));
+}
+
+.painting-hero__image img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.painting-hero__image::after {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid color-mix(in srgb, var(--artist-paper) 80%, transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.painting-hero__image figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    gap: 7px;
+    padding: 38px 28px 24px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--artist-ink) 88%, transparent));
+    color: var(--artist-paper);
+}
+
+.painting-hero__image figcaption span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.painting-hero__image figcaption strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.painting-mediums {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(48px, 9vw, 140px);
+    padding-block: 100px 112px;
+}
+
+.painting-mediums h2,
+.painting-people h2 {
+    font-size: 49px;
+    line-height: 1.08;
+}
+
+.painting-mediums__intro > p:last-child {
+    max-width: 320px;
+    margin: 20px 0 0;
+    color: var(--tc-muted);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.painting-medium-list {
+    border-top: 1px solid var(--tc-divider);
+}
+
+.painting-medium {
+    border-bottom: 1px solid var(--tc-divider);
+}
+
+.painting-medium summary {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 24px;
+    gap: 14px;
+    align-items: center;
+    min-height: 78px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.painting-medium summary::-webkit-details-marker {
+    display: none;
+}
+
+.painting-medium__number {
+    color: var(--artist-clay);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.painting-medium__name {
+    color: var(--artist-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+}
+
+.painting-medium__toggle {
+    color: var(--artist-clay);
+    font-size: 22px;
+    transition: transform 160ms ease;
+}
+
+.painting-medium[open] .painting-medium__toggle {
+    transform: rotate(45deg);
+}
+
+.painting-medium > p {
+    max-width: 530px;
+    margin: -2px 38px 22px 58px;
+    color: var(--tc-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.painting-people {
+    padding-block: 84px 90px;
+    background: linear-gradient(115deg, var(--artist-ink), color-mix(in srgb, var(--artist-ink) 78%, var(--artist-clay)));
+    color: var(--artist-paper);
+}
+
+.painting-people__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+    gap: clamp(42px, 8vw, 110px);
+    align-items: center;
+}
+
+.painting-people .artist-eyebrow {
+    color: var(--artist-gold);
+}
+
+.painting-people h2 {
+    color: var(--artist-paper);
+}
+
+.painting-people h2 em {
+    color: var(--artist-gold);
+}
+
+.painting-people__grid > div > p:not(.artist-eyebrow) {
+    max-width: 580px;
+    margin: 22px 0;
+    color: color-mix(in srgb, var(--artist-paper) 82%, var(--artist-clay));
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.painting-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--artist-paper);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--artist-gold);
+    text-underline-offset: 6px;
+}
+
+.painting-map-link svg {
+    color: var(--artist-gold);
+}
+
+.painting-people__note {
+    padding: 24px 0 24px 24px;
+    border-left: 1px solid color-mix(in srgb, var(--artist-paper) 38%, transparent);
+}
+
+.painting-people__note span {
+    color: var(--artist-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.painting-people__note p {
+    margin: 14px 0 0;
+    color: var(--artist-paper);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+    .painting-hero__grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 34px;
+    }
+
+    .painting-hero h1 {
+        font-size: 62px;
+    }
+
+    .painting-mediums {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 46px;
+    }
+}
+
+@media (max-width: 740px) {
+    .painting-breadcrumbs {
+        width: 86%;
+    }
+
+    .painting-hero {
+        padding-block: 24px 48px;
+    }
+
+    .painting-hero__grid,
+    .painting-mediums,
+    .painting-people__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .painting-hero__grid {
+        gap: 30px;
+    }
+
+    .painting-hero h1 {
+        font-size: 54px;
+    }
+
+    .painting-hero__copy > p:not(.artist-eyebrow, .painting-hero__note) {
+        margin-block: 18px;
+        font-size: 16px;
+    }
+
+    .painting-hero__image {
+        width: calc(100% - 12px);
+        aspect-ratio: 1.12;
+    }
+
+    .painting-hero__image figcaption {
+        padding: 32px 20px 17px;
+    }
+
+    .painting-hero__image figcaption strong {
+        font-size: 21px;
+    }
+
+    .painting-mediums {
+        width: 86%;
+        gap: 28px;
+        padding-block: 64px 72px;
+    }
+
+    .painting-mediums h2,
+    .painting-people h2 {
+        font-size: 39px;
+    }
+
+    .painting-mediums__intro > p:last-child {
+        margin-top: 13px;
+        font-size: 15px;
+    }
+
+    .painting-medium summary {
+        grid-template-columns: 32px minmax(0, 1fr) 20px;
+        gap: 9px;
+        min-height: 72px;
+    }
+
+    .painting-medium__name {
+        font-size: 20px;
+    }
+
+    .painting-medium > p {
+        margin: 0 16px 20px 41px;
+        font-size: 13px;
+    }
+
+    .painting-people {
+        padding-block: 64px 68px;
+    }
+
+    .painting-people__grid {
+        gap: 32px;
+    }
+
+    .painting-people__grid > div > p:not(.artist-eyebrow) {
+        font-size: 15px;
+    }
+
+    .painting-people__note {
+        padding: 17px 0 0;
+        border-top: 1px solid color-mix(in srgb, var(--artist-paper) 38%, transparent);
+        border-left: 0;
+    }
+
+    .painting-people__note p {
+        font-size: 20px;
+    }
+}

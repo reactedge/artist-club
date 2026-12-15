@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 1 ]]; then
+  echo "Usage: scripts/tag <tag-name>" >&2
+  exit 1
+fi
+commit=$(git rev-parse --verify HEAD)
+"$(dirname "$0")/check-tag" "$commit"
+git tag -- "$1" "$commit"

@@ -1,0 +1,73 @@
+.tc-home {
+  background: white;
+  color: var(--tc-text);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
+  padding: 16px;
+}
+.tc-home button {
+  cursor: pointer;
+}
+.tc-wrap {
+  width: min(88%, 1160px);
+  margin: auto;
+}
+.tc-location {
+  display: flex;
+  align-items: center;
+  color: var(--tc-accent);
+  font-weight: 650;
+  font-size: 16px;
+  gap: 6px;
+}
+.tc-home h1 {
+  font-size: clamp(48px, 5.55vw, 78px);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 17px 0 20px;
+}
+.tc-home h1 span {
+  color: var(--tc-highlight);
+}
+.tc-wrap > section {
+  padding: 46px 0;
+  border-bottom: 1px solid var(--tc-divider);
+  scroll-margin-top: 12px;
+}
+.tc-home h2 {
+  font-size: 32px;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.tc-wrap > section p {
+  color: var(--tc-muted);
+  margin: 12px 0 22px;
+}
+.tc-home footer a,
+.tc-info a {
+  color: var(--tc-accent);
+  font-weight: 600;
+}
+.tc-home footer a:hover,
+.tc-info a:hover,
+.tc-content-card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .tc-home h1 {
+    font-size: clamp(37px, 11vw, 60px);
+    margin: 12px 0;
+  }
+  .tc-wrap > section {
+    padding: 30px 0;
+  }
+  .tc-home h2 {
+    font-size: 26px;
+  }
+}

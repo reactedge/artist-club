@@ -1,0 +1,23 @@
+/* Match SellerListing's default colours without overriding its styles. */
+.tc-home,
+body:has(.tc-home) .cookie-consent {
+  --tc-text: #17364a;
+  --tc-muted: #496476;
+  --tc-accent: #00756a;
+  --tc-action: #00675f;
+  --tc-action-hover: #09594f;
+  --tc-tint: #e3f5ef;
+  --tc-border: #b9d5d2;
+  --tc-divider: #d3e1e7;
+  --tc-highlight: #ff782d;
+  --tc-shadow: #17364a1c;
+}
+
+body:has(.tc-home) .cookie-consent {
+  --brand-blue: var(--tc-action-hover);
+  --brand-blue-light: var(--tc-action);
+}
+
+body:has(.tc-home) .cookie-consent-reject:hover {
+  background: var(--tc-tint);
+}

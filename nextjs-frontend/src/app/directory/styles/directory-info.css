@@ -1,0 +1,60 @@
+.tc-info {
+  background: var(--tc-tint);
+  padding: clamp(32px, 5vw, 72px) 0;
+}
+.tc-columns {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: start;
+}
+.tc-copy {
+  padding-top: 20px;
+}
+.tc-copy p:not(.tc-location) {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--tc-muted);
+  margin-bottom: 20px;
+}
+.tc-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-info .tc-content-card {
+  --card-spacing: clamp(20px, 3vw, 40px);
+  min-width: 0;
+  background: white;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  border-radius: 16px;
+  border-top: 4px solid var(--tc-accent);
+  box-shadow: 0 6px 22px var(--tc-shadow);
+}
+.tc-policy h2,
+.tc-info [data-contact-title] {
+  color: var(--tc-text);
+  font-size: 24px;
+  font-weight: 720;
+  margin-bottom: 8px;
+}
+.tc-policy h2:not(:first-child) {
+  margin-top: 26px;
+}
+.tc-content-card p {
+  color: var(--tc-muted);
+}
+.tc-note {
+  font-size: 14px;
+  margin-top: 16px;
+}
+@media (max-width: 840px) {
+  .tc-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tc-copy {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,42 @@
+.reactedge-contactus {
+    --cta-bg: #85304b;
+    --cta-color: #fff;
+    --cta-padding: 0.75rem 1.5rem;
+    --cta-radius: 0.625rem;
+    --cta-width: auto;
+    --cta-font-size: 1rem;
+}
+
+.reactedge-contactus [data-contact-submit] {
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.reactedge-contactus [data-contact-submit]:enabled:hover {
+    background-color: #6e253d;
+}
+
+.reactedge-contactus [data-contact-submit]:focus-visible {
+    outline: 2px solid #85304b;
+    outline-offset: 3px;
+}
+
+.reactedge-contactus [data-contact-submit]:disabled {
+    background-color: #eadce1;
+    color: #684553;
+    cursor: not-allowed;
+}
+
+.reactedge-contactus>.intro {
+    margin-block: 2rem 1.25rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--border);
+}
+
+.reactedge-contactus [data-contact-title] {
+    margin-block-end: 0.5rem;
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--primary);
+}

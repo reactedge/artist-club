@@ -1,0 +1,41 @@
+{
+  "data": {
+    "title": "Contact us",
+    "intro": "Need help finding a local trader, requesting a quote or listing your business? Send us a message and we’ll reply within one business day.",
+    "endpoint": "/api/send/message",
+    "categories": [
+      {
+        "value": "general",
+        "label": "General enquiry"
+      },
+      {
+        "value": "quote",
+        "label": "Request a quote"
+      }
+    ],
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "integration": {
+    "requires": [
+      "cloudflare"
+    ]
+  }
+}

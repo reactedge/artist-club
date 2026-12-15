@@ -1,0 +1,29 @@
+/* ReactEdge — Category FAQ */
+
+.reactedge-categoryfaq .categoryfaq__list {
+    border-top: 1px solid var(--primary);
+}
+
+.reactedge-categoryfaq .categoryfaq__item {
+    border-bottom: 1px solid var(--border);
+}
+
+.reactedge-categoryfaq .categoryfaq__item summary {
+    color: var(--primary);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.reactedge-categoryfaq .categoryfaq__item summary::marker {
+    color: var(--accent);
+}
+
+.reactedge-categoryfaq .categoryfaq__item summary:hover {
+    color: var(--accent);
+}
+
+.reactedge-categoryfaq .categoryfaq__answer {
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.7;
+}

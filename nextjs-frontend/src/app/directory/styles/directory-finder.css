@@ -1,0 +1,123 @@
+.tc-hero {
+  background: var(--tc-tint);
+  padding: clamp(32px, 4vw, 64px) 0;
+}
+.tc-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 5%;
+  align-items: center;
+}
+.tc-finder-intro::after {
+  content: "";
+  display: block;
+  width: min(80%, 350px);
+  aspect-ratio: 840 / 510;
+  margin-left: auto;
+  background: url("/poole.svg") center / contain no-repeat;
+  border-radius: 0 0 16px 16px;
+}
+.tc-finder a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--tc-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tc-map {
+  container: finder / inline-size;
+  --background: white;
+  --primary: var(--tc-accent);
+  --accent: var(--tc-highlight);
+  background: white;
+  padding: clamp(12px, 1.5vw, 20px);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px var(--tc-shadow);
+}
+/* Reserve the map and its search form before the shadow root mounts. */
+.tc-map > div {
+  --finder-control: 46px;
+  --finder-gap: 8px;
+  --finder-margin: 16px;
+  --finder-rows: 3;
+  --finder-columns: minmax(0, 1fr) auto;
+  --finder-span: 1 / -1;
+  /* The 400px map has a 1px border on each side. */
+  min-height: calc(402px + var(--finder-margin) + var(--finder-rows) * var(--finder-control)
+    + (var(--finder-rows) - 1) * var(--finder-gap));
+}
+@container finder (min-width: 320px) {
+  .tc-map > div {
+    --finder-rows: 2;
+    --finder-columns: minmax(0, 1fr) 100px;
+    --finder-span: auto;
+  }
+}
+@container finder (min-width: 540px) {
+  .tc-map > div {
+    --finder-rows: 1;
+    --finder-columns: minmax(0, 1fr) auto auto auto;
+  }
+}
+.tc-hero h1 + p,
+#guide > p {
+  font-size: 19px;
+  color: var(--tc-muted);
+  max-width: 440px;
+  line-height: 1.55;
+}
+#guide > p {
+  max-width: 720px;
+}
+
+@media (max-width: 950px) {
+  .tc-finder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
+@media (min-width: 741px) {
+  .tc-finder-intro {
+    position: relative;
+  }
+  .tc-finder-intro::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+@media (width > 950px) {
+  .tc-finder-intro {
+    align-self: stretch;
+    --illustration-width: min(80%, 350px);
+    padding-bottom: calc(var(--illustration-width) * 510 / 840);
+  }
+  .tc-finder-intro::after {
+    width: var(--illustration-width);
+  }
+  .tc-map {
+    align-self: end;
+  }
+}
+
+@media (min-width: 741px) and (max-width: 950px) {
+  .tc-finder-intro {
+    padding-right: 40%;
+  }
+  .tc-finder-intro::after {
+    width: 38%;
+  }
+}
+
+@media (max-width: 740px) {
+  .tc-finder-intro::after {
+    width: min(58%, 240px);
+  }
+  .tc-hero h1 + p {
+    max-width: 100%;
+    font-size: 17px;
+  }
+}

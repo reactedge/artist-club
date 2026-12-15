@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Check the tagged snapshot, including imported manifests, independent of local edits.
+cd "$(git rev-parse --show-toplevel)"
+commit=$(git rev-parse --verify "$1^{commit}")
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git archive "$commit" nextjs-frontend reactedge | tar -x -C "$snapshot"
+ln -s "$PWD/nextjs-frontend/node_modules" "$snapshot/nextjs-frontend/node_modules"
+cd "$snapshot/nextjs-frontend"
+echo "Checking Next.js TypeScript at $commit" >&2
+node_modules/.bin/next typegen
+node_modules/.bin/tsc --noEmit
