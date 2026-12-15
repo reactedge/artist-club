@@ -35,5 +35,19 @@
     "ssr": {
       "strategy": "static"
     }
+  },
+  "megamenu": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "categoryfaq": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
   }
 }

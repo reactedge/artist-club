@@ -1,3 +1,4 @@
+import { TypographH1 } from "@/components/ui/advanced/typography";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
@@ -55,7 +56,7 @@ export default function PaintingPage() {
           <div className="artist-wrap painting-hero__grid">
             <div className="painting-hero__copy">
               <p className="artist-eyebrow">Art form 01 · Poole + Dorset</p>
-              <h1 id="painting-title">Painting<span>.</span></h1>
+              <TypographH1 id="painting-title">Painting<span>.</span></TypographH1>
               <p>
                 Follow colour from the first wash to the final layer. Explore the mediums,
                 then meet the people who make painting part of this place.

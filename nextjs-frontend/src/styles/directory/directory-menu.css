@@ -1,0 +1,59 @@
+.tc-home .reactedge-megamenu {
+  --nav-font-size: 1em;
+  --nav-color: var(--tc-text);
+  --cta-bg-hover: var(--tc-action);
+}
+
+.tc-home .reactedge-megamenu .megamenu-item {
+  margin-bottom: 0;
+}
+
+.tc-home .reactedge-megamenu .menu-simple-list .megamenu-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.tc-home .reactedge-megamenu .megamenu-options a:first-child {
+  grid-column: 1 / -1;
+  font-weight: 650;
+  border-bottom: 1px solid var(--tc-border);
+}
+
+@media (min-width: 769px) {
+  .tc-home .reactedge-megamenu .megamenu-dropdown {
+    left: auto;
+    right: 0;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--tc-border);
+    box-shadow: 0 12px 32px var(--tc-shadow);
+  }
+}
+
+@media (max-width: 768px) {
+  .tc-home > header > nav {
+    gap: 12px;
+  }
+
+  .tc-home > header > nav .tc-back {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .tc-home .reactedge-megamenu .drawer {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 16px;
+  }
+
+  .tc-home .reactedge-megamenu .megamenu {
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+
+  .tc-home .reactedge-megamenu .megamenu-dropdown {
+    width: calc(90vw - 2rem);
+    padding-inline: 0;
+  }
+}

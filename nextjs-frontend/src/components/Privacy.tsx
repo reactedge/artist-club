@@ -1,3 +1,4 @@
+import { TypographH1 } from "@/components/ui/advanced/typography";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import ContentCard from "@/app/directory/components/ContentCard";
@@ -7,7 +8,7 @@ export default function Privacy() {
     <>
       <div className="tc-copy">
         <p className="tc-location"><ShieldCheck size={18} /> Trader Club</p>
-        <h1>Privacy policy<span>.</span></h1>
+        <TypographH1>Privacy policy<span>.</span></TypographH1>
         <p>
           Here’s what happens to your information when you browse the
           directory, save a trader or send us a message.

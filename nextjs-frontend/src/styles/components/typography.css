@@ -1,0 +1,22 @@
+@layer components {
+  .typograph-h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(60px, 6.2vw, 76px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .typograph-h1 :is(em, span) {
+    color: var(--artist-clay);
+    font-weight: inherit;
+  }
+
+  @media (max-width: 740px) {
+    .typograph-h1 {
+      font-size: 54px;
+    }
+  }
+}

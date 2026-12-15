@@ -29,29 +29,13 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     z-index: 2;
 }
 
-.tc-home .tc-brand {
-    gap: 0;
-    color: var(--tc-text);
-    font-size: 25px;
-    font-weight: 760;
-    letter-spacing: 0;
-}
-
-.tc-home .tc-brand::before {
-    display: none;
-}
-
-.tc-home .tc-brand span {
-    color: var(--tc-accent);
-}
-
-.tc-home>header nav {
+.tc-home > header > nav {
     gap: 34px;
     font-size: 14px;
     font-weight: 620;
 }
 
-.tc-home>header nav a {
+.tc-home > header > nav a {
     color: var(--tc-text);
 }
 
@@ -96,7 +80,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     text-transform: uppercase;
 }
 
-.artist-hero h1,
 .artist-results__intro h2,
 .artist-local h2 {
     margin: 0;
@@ -105,12 +88,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     letter-spacing: 0;
 }
 
-.artist-hero h1 {
-    font-size: clamp(60px, 6.2vw, 76px);
-    line-height: 0.98;
-}
-
-.artist-hero h1 em,
 .artist-results__intro h2 em,
 .artist-local h2 em {
     color: var(--tc-accent);
@@ -158,8 +135,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     position: relative;
     width: 100%;
     margin: 0;
-    background: var(--artist-paper);
-    box-shadow: 12px 12px 0 color-mix(in srgb, var(--artist-paper) 82%, var(--artist-ink));
 }
 
 .artist-hero__map .tc-map {
@@ -170,21 +145,12 @@ body:has(.tc-home) .cookie-consent-reject:hover {
 .artist-hero__map figcaption {
     display: grid;
     gap: 7px;
-    padding: 18px 22px 20px;
-    background: linear-gradient(110deg, var(--artist-ink), color-mix(in srgb, var(--artist-ink) 80%, var(--artist-clay)));
-    color: var(--artist-paper);
 }
 
 .artist-hero__map figcaption span {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.1px;
-}
-
-.artist-hero__map figcaption strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
-    font-weight: 500;
 }
 
 .artist-ribbon {
@@ -374,17 +340,9 @@ body:has(.tc-home) .cookie-consent-reject:hover {
         height: 70px;
     }
 
-    .tc-home .tc-brand {
-        font-size: 22px;
-    }
-
-    .tc-home>header nav {
+    .tc-home > header > nav {
         gap: 17px;
         font-size: 12px;
-    }
-
-    .tc-home > header nav a:not(.tc-back) {
-        display: block;
     }
 
     .artist-wrap {
@@ -404,10 +362,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
         font-size: 10px;
     }
 
-    .artist-hero h1 {
-        font-size: 54px;
-    }
-
     .artist-hero__lede {
         max-width: 420px;
         margin-block: 18px;
@@ -420,14 +374,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
 
     .artist-hero__map {
         width: calc(100% - 12px);
-    }
-
-    .artist-hero__map figcaption {
-        padding: 16px 18px 18px;
-    }
-
-    .artist-hero__map figcaption strong {
-        font-size: 21px;
     }
 
     .artist-local h2 {
@@ -510,11 +456,7 @@ body:has(.tc-home) .cookie-consent-reject:hover {
 }
 
 @media (max-width: 390px) {
-    .tc-home > header nav {
+    .tc-home > header > nav {
         gap: 9px;
-    }
-
-    .tc-home .tc-brand {
-        font-size: 19px;
     }
 }

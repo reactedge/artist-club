@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function FooterBanner() {
   return (
     <section className="artist-local" id="local" aria-labelledby="local-title">
@@ -12,10 +14,10 @@ export default function FooterBanner() {
           Discover who made the work and where they create. Visit local workshops, save
           artists you want to return to, and bring the right mix of skills together for a project.
         </p>
-        <a href="#artists" className="artist-local__link">
+        <Link href="/#artists" className="artist-local__link">
           Start with an art form{" "}
           <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
         <span className="artist-local__ornament" aria-hidden="true">A</span>
       </div>
     </section>

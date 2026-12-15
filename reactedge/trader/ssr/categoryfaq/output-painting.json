@@ -1,0 +1,13 @@
+{
+  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>Which paints work well for a translucent sky?</summary><p class=\"categoryfaq__answer\">Watercolour lets the paper shine through thin washes. For a solid shape over a wash, such as a sail or a bright window, try opaque gouache.</p></details></li><li class=\"categoryfaq__item\"><details><summary>How can I choose between oil and acrylic?</summary><p class=\"categoryfaq__answer\">Oil stays workable for longer, which helps when blending colours on the canvas. Acrylic dries quickly, so you can build separate layers in the same session.</p></details></li></ul></section></div>",
+  "bootstrap": [
+    {
+      "question": "Which paints work well for a translucent sky?",
+      "answer": "Watercolour lets the paper shine through thin washes. For a solid shape over a wash, such as a sail or a bright window, try opaque gouache."
+    },
+    {
+      "question": "How can I choose between oil and acrylic?",
+      "answer": "Oil stays workable for longer, which helps when blending colours on the canvas. Acrylic dries quickly, so you can build separate layers in the same session."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { TypographH1 } from "@/components/ui/advanced/typography";
 import IntroMap from "./Intro/IntroMap";
 import Ribbon from "./Intro/Ribbon";
 
@@ -7,11 +8,11 @@ export default function Intro() {
       <div className="artist-wrap artist-hero__grid">
         <div className="artist-hero__copy tc-finder-intro">
           <p className="artist-eyebrow">Poole · Dorset · Made here</p>
-          <h1 id="artist-title">
+          <TypographH1 id="artist-title">
             Meet the artist
             <br />
             <em>behind the art.</em>
-          </h1>
+          </TypographH1>
           <p className="artist-hero__lede">
             Find local artists, visit the places they work, and bring creative people together around your project.
           </p>

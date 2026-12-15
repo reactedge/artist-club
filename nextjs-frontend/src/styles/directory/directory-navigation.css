@@ -1,7 +1,7 @@
 .tc-home > header,
-.tc-home > header nav,
+.tc-home > header > nav,
 .tc-brand,
-.tc-home > header button {
+.tc-home > header > nav > button {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -9,14 +9,17 @@
 .tc-home > header {
   justify-content: space-between;
   height: 82px;
+  position: relative;
+  z-index: 2;
 }
 .tc-brand {
-  font-weight: 800;
-  font-size: 28px;
-  letter-spacing: -1.35px;
   gap: 0;
+  color: var(--tc-text);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1.35px;
 }
-.tc-brand:before {
+.tc-brand::before {
   content: "";
   background: url(/icon.svg) center/contain no-repeat;
   width: 39px;
@@ -24,21 +27,21 @@
   margin-right: 8px;
 }
 .tc-brand span,
-.tc-home > header nav a:hover {
+.tc-home > header > nav a:hover {
   color: var(--tc-accent);
 }
-.tc-home > header nav {
+.tc-home > header > nav {
   gap: 36px;
   font-size: 15px;
   font-weight: 550;
 }
-.tc-home > header nav button,
+.tc-home > header > nav > button,
 .tc-home .tc-back {
   border: 1px solid var(--tc-border);
   border-radius: 10px;
   padding: 10px 18px;
 }
-.tc-home > header nav button {
+.tc-home > header > nav > button {
   position: relative;
 }
 .tc-saved-count:empty {
@@ -58,7 +61,7 @@
   line-height: 20px;
   text-align: center;
 }
-.tc-home > header nav button:hover {
+.tc-home > header > nav > button:hover {
   border-color: var(--tc-accent);
   background: var(--tc-tint);
 }
@@ -74,7 +77,7 @@
   justify-content: space-between;
   gap: 16px 24px;
 }
-.tc-home > header nav button[aria-pressed="true"] {
+.tc-home > header > nav > button[aria-pressed="true"] {
   background: var(--tc-action);
   color: white;
 }
@@ -86,21 +89,18 @@
   .tc-brand {
     font-size: 23px;
   }
-  .tc-brand:before {
+  .tc-brand::before {
     width: 32px;
     margin-right: 5px;
   }
-  .tc-home > header nav a:not(.tc-back) {
-    display: none;
-  }
-  .tc-home > header nav button {
+  .tc-home > header > nav > button {
     padding: 8px 10px;
     font-size: 14px;
   }
 }
 
 @media (max-width: 480px) {
-  .tc-home > header nav .tc-saved-label {
+  .tc-home > header > nav .tc-saved-label {
     display: none;
   }
 }

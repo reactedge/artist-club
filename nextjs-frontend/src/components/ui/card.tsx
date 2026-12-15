@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
+import "@/styles/components/brand-card.css"
 
 function Card({
   className,
@@ -68,11 +69,16 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+function CardContent({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "default" | "brand" }) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-(--card-spacing)", className)}
+      data-variant={variant}
+      className={cn(variant === "brand" ? "brand-card" : "px-(--card-spacing)", className)}
       {...props}
     />
   )

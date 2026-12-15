@@ -1,3 +1,5 @@
+"use client";
+
 import { Bookmark } from "lucide-react";
 import { useDirectory } from "../../context/DirectoryProvider";
 import { bookmarkModel } from "../../data/bookmarkModel";

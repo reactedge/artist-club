@@ -1,0 +1,13 @@
+{
+  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>What is the difference between porcelain and stoneware?</summary><p class=\"categoryfaq__answer\">Porcelain can be fine and translucent when thin. Stoneware is usually opaque and can have a grainier surface. Both can be thrown on a wheel or built by hand.</p></details></li><li class=\"categoryfaq__item\"><details><summary>How do I describe a set of handmade bowls?</summary><p class=\"categoryfaq__answer\">Give the maker the number of bowls, the approximate diameter and depth, and a colour reference. Discuss whether you want a close match or variations across the set.</p></details></li></ul></section></div>",
+  "bootstrap": [
+    {
+      "question": "What is the difference between porcelain and stoneware?",
+      "answer": "Porcelain can be fine and translucent when thin. Stoneware is usually opaque and can have a grainier surface. Both can be thrown on a wheel or built by hand."
+    },
+    {
+      "question": "How do I describe a set of handmade bowls?",
+      "answer": "Give the maker the number of bowls, the approximate diameter and depth, and a colour reference. Discuss whether you want a close match or variations across the set."
+    }
+  ]
+}

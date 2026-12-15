@@ -1,29 +1,47 @@
-/* ReactEdge — Category FAQ */
-
-.reactedge-categoryfaq .categoryfaq__list {
-    border-top: 1px solid var(--primary);
+.help-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.reactedge-categoryfaq .categoryfaq__item {
-    border-bottom: 1px solid var(--border);
+.help-topics a {
+  padding: 7px 12px;
+  border: 1px solid var(--tc-border);
+  border-radius: 9px;
+  font-size: 14px;
 }
 
-.reactedge-categoryfaq .categoryfaq__item summary {
-    color: var(--primary);
-    font-size: 1.125rem;
-    font-weight: 500;
+.help-topics a[aria-current] {
+  background: var(--tc-action);
+  color: white;
 }
 
-.reactedge-categoryfaq .categoryfaq__item summary::marker {
-    color: var(--accent);
+.help-faq .reactedge-categoryfaq .categoryfaq {
+  margin: 0;
+  padding: 0 clamp(18px, 3vw, 32px);
 }
 
-.reactedge-categoryfaq .categoryfaq__item summary:hover {
-    color: var(--accent);
+.help-faq .reactedge-categoryfaq .categoryfaq__list {
+  border-top: 0;
 }
 
-.reactedge-categoryfaq .categoryfaq__answer {
-    color: var(--foreground);
-    font-size: 1rem;
-    line-height: 1.7;
+.help-faq .reactedge-categoryfaq .categoryfaq__item:last-child {
+  border-bottom: 0;
+}
+
+.help-faq .categoryfaq__answer {
+  color: var(--tc-muted);
+}
+
+.help-faq .reactedge-categoryfaq :is(.categoryfaq__list, .categoryfaq__item) {
+  border-color: var(--tc-border);
+}
+
+.help-faq summary {
+  font-size: 1.125rem;
+}
+
+.help-faq summary::marker,
+.help-faq summary:hover {
+  color: var(--tc-accent);
 }

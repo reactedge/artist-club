@@ -29,7 +29,6 @@
     align-items: center;
 }
 
-.painting-hero h1,
 .painting-mediums h2,
 .painting-people h2 {
     margin: 0;
@@ -40,7 +39,6 @@
     line-height: 0.98;
 }
 
-.painting-hero h1 span,
 .painting-mediums h2 em,
 .painting-people h2 em {
     color: var(--artist-clay);
@@ -255,10 +253,6 @@
         gap: 34px;
     }
 
-    .painting-hero h1 {
-        font-size: 62px;
-    }
-
     .painting-mediums {
         grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
         gap: 46px;
@@ -282,10 +276,6 @@
 
     .painting-hero__grid {
         gap: 30px;
-    }
-
-    .painting-hero h1 {
-        font-size: 54px;
     }
 
     .painting-hero__copy > p:not(.artist-eyebrow, .painting-hero__note) {

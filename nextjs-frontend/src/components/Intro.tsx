@@ -1,3 +1,4 @@
+import { TypographH1 } from "@/components/ui/advanced/typography";
 import {
     Card,
     CardHeader,
@@ -22,13 +23,9 @@ export default function Intro() {
                         Learn. Speak. Connect.
                     </p>
 
-                    <h1
-                        id="intro-title"
-                        className="font-serif text-4xl
-                                   font-medium md:text-6xl"
-                    >
+                    <TypographH1 id="intro-title">
                         French, a little differently.
-                    </h1>
+                    </TypographH1>
                 </CardHeader>
 
                 <CardContent

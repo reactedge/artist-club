@@ -1,3 +1,4 @@
+import { TypographH1 } from "@/components/ui/advanced/typography";
 import ContactForm from "./ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
@@ -8,7 +9,7 @@ export default function Contact() {
     <>
       <div className="tc-copy tc-contact-copy">
         <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
-        <h1>Contact us<span>.</span></h1>
+        <TypographH1>Contact us<span>.</span></TypographH1>
         <p>
           Want to list your business or spotted an out-of-date phone number?
           Send the Trader Club team a message.

@@ -1,111 +1,87 @@
 [
-    {
-        "id": "38",
-        "label": "What's New",
-        "url": "https://mageos-docker.magsite.co.uk/what-is-new.html",
-        "image": null,
+  {
+    "id": "artists",
+    "label": "Art forms",
+    "url": "/#artists",
+    "children": []
+  },
+  {
+    "id": "local",
+    "label": "Our scene",
+    "url": "/#local",
+    "children": []
+  },
+  {
+    "id": "help",
+    "label": "Help & Guide",
+    "url": "/help",
+    "children": [
+      {
+        "id": "directory",
+        "label": "Directory FAQs",
+        "url": "/help",
         "children": []
-    },
-    {
-        "id": "20",
-        "label": "Women",
-        "url": "https://mageos-docker.magsite.co.uk/women.html",
-        "image": null,
-        "children": [
-            {
-                "id": "21",
-                "label": "Tops",
-                "url": "https://mageos-docker.magsite.co.uk/women/tops-women.html",
-                "image": null,
-                "children": [
-                    {
-                        "id": "23",
-                        "label": "Jackets",
-                        "url": "https://mageos-docker.magsite.co.uk/women/tops-women/jackets-women.html",
-                        "image": null,
-                        "children": []
-                    },
-                    {
-                        "id": "24",
-                        "label": "Hoodies & Sweatshirts",
-                        "url": "https://mageos-docker.magsite.co.uk/women/tops-women/hoodies-and-sweatshirts-women.html",
-                        "image": null,
-                        "children": []
-                    },
-                    {
-                        "id": "25",
-                        "label": "Tees",
-                        "url": "https://mageos-docker.magsite.co.uk/women/tops-women/tees-women.html",
-                        "image": null,
-                        "children": []
-                    },
-                    {
-                        "id": "26",
-                        "label": "Bras & Tanks",
-                        "url": "https://mageos-docker.magsite.co.uk/women/tops-women/tanks-women.html",
-                        "image": null,
-                        "children": []
-                    }
-                ]
-            },
-            {
-                "id": "22",
-                "label": "Bottoms",
-                "url": "https://mageos-docker.magsite.co.uk/women/bottoms-women.html",
-                "image": null,
-                "children": [
-                    {
-                        "id": "27",
-                        "label": "Pants",
-                        "url": "https://mageos-docker.magsite.co.uk/women/bottoms-women/pants-women.html",
-                        "image": null,
-                        "children": []
-                    },
-                    {
-                        "id": "28",
-                        "label": "Shorts",
-                        "url": "https://mageos-docker.magsite.co.uk/women/bottoms-women/shorts-women.html",
-                        "image": null,
-                        "children": []
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "id": "11",
-        "label": "Men",
-        "url": "https://mageos-docker.magsite.co.uk/men.html",
-        "image": null,
+      },
+      {
+        "id": "painting",
+        "label": "Painting",
+        "url": "/help/painting",
         "children": []
-    },
-    {
-        "id": "3",
-        "label": "Gear",
-        "url": "https://mageos-docker.magsite.co.uk/gear.html",
-        "image": null,
+      },
+      {
+        "id": "sculpture",
+        "label": "Sculpture",
+        "url": "/help/sculpture",
         "children": []
-    },
-    {
-        "id": "9",
-        "label": "Training",
-        "url": "https://mageos-docker.magsite.co.uk/training.html",
-        "image": null,
-        "children": [
-            {
-                "id": "10",
-                "label": "Video Download",
-                "url": "https://mageos-docker.magsite.co.uk/training/training-video.html",
-                "image": null,
-                "children": []
-            }
-        ]
-    },
-    {
-        "id": "37",
-        "label": "Sale",
-        "url": "https://mageos-docker.magsite.co.uk/sale.html",
-        "image": null,
+      },
+      {
+        "id": "drawing",
+        "label": "Drawing",
+        "url": "/help/drawing",
         "children": []
-    }
+      },
+      {
+        "id": "photography",
+        "label": "Photography",
+        "url": "/help/photography",
+        "children": []
+      },
+      {
+        "id": "ceramics",
+        "label": "Ceramics",
+        "url": "/help/ceramics",
+        "children": []
+      },
+      {
+        "id": "textile-art",
+        "label": "Textile art",
+        "url": "/help/textile-art",
+        "children": []
+      },
+      {
+        "id": "digital-art",
+        "label": "Digital art",
+        "url": "/help/digital-art",
+        "children": []
+      },
+      {
+        "id": "printmaking",
+        "label": "Printmaking",
+        "url": "/help/printmaking",
+        "children": []
+      },
+      {
+        "id": "glass-art",
+        "label": "Glass art",
+        "url": "/help/glass-art",
+        "children": []
+      },
+      {
+        "id": "mixed-media",
+        "label": "Mixed media",
+        "url": "/help/mixed-media",
+        "children": []
+      }
+    ]
+  }
 ]

@@ -1,8 +1,48 @@
 {
-    "entries": [
-        {
-            "key": "jackets-women",
-            "dataFile": "categories/jackets-women.json"
-        }
-    ]
+  "entries": [
+    {
+      "key": "directory",
+      "dataFile": "categories/directory.json"
+    },
+    {
+      "key": "painting",
+      "dataFile": "categories/painting.json"
+    },
+    {
+      "key": "sculpture",
+      "dataFile": "categories/sculpture.json"
+    },
+    {
+      "key": "drawing",
+      "dataFile": "categories/drawing.json"
+    },
+    {
+      "key": "photography",
+      "dataFile": "categories/photography.json"
+    },
+    {
+      "key": "ceramics",
+      "dataFile": "categories/ceramics.json"
+    },
+    {
+      "key": "textile-art",
+      "dataFile": "categories/textile-art.json"
+    },
+    {
+      "key": "digital-art",
+      "dataFile": "categories/digital-art.json"
+    },
+    {
+      "key": "printmaking",
+      "dataFile": "categories/printmaking.json"
+    },
+    {
+      "key": "glass-art",
+      "dataFile": "categories/glass-art.json"
+    },
+    {
+      "key": "mixed-media",
+      "dataFile": "categories/mixed-media.json"
+    }
+  ]
 }

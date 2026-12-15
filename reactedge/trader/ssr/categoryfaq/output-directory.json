@@ -1,0 +1,21 @@
+{
+  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>How do I find an artist near me?</summary><p class=\"categoryfaq__answer\">Enter a postcode on the homepage, choose a distance and select Search. Leave the postcode blank to browse by art form or medium across the whole directory.</p></details></li><li class=\"categoryfaq__item\"><details><summary>Why does the map show more artists than the list?</summary><p class=\"categoryfaq__answer\">The map shows your search results. The category buttons narrow the cards below it. Choose All categories to see every artist from that search again.</p></details></li><li class=\"categoryfaq__item\"><details><summary>How do I keep a shortlist?</summary><p class=\"categoryfaq__answer\">Select Save on an artist’s card, then open Saved in the header. Your shortlist stays in this browser. If storage is blocked, it lasts until you reload the page.</p></details></li><li class=\"categoryfaq__item\"><details><summary>Can I visit an artist at a map pin?</summary><p class=\"categoryfaq__answer\">The current profiles and locations are examples. They do not identify studios open to visitors.</p></details></li></ul></section></div>",
+  "bootstrap": [
+    {
+      "question": "How do I find an artist near me?",
+      "answer": "Enter a postcode on the homepage, choose a distance and select Search. Leave the postcode blank to browse by art form or medium across the whole directory."
+    },
+    {
+      "question": "Why does the map show more artists than the list?",
+      "answer": "The map shows your search results. The category buttons narrow the cards below it. Choose All categories to see every artist from that search again."
+    },
+    {
+      "question": "How do I keep a shortlist?",
+      "answer": "Select Save on an artist’s card, then open Saved in the header. Your shortlist stays in this browser. If storage is blocked, it lasts until you reload the page."
+    },
+    {
+      "question": "Can I visit an artist at a map pin?",
+      "answer": "The current profiles and locations are examples. They do not identify studios open to visitors."
+    }
+  ]
+}
