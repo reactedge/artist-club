@@ -8,7 +8,8 @@
 }
 .tc-home > header {
   justify-content: space-between;
-  height: 82px;
+  width: min(90%, 1320px);
+  height: 84px;
   position: relative;
   z-index: 2;
 }
@@ -31,9 +32,12 @@
   color: var(--tc-accent);
 }
 .tc-home > header > nav {
-  gap: 36px;
-  font-size: 15px;
-  font-weight: 550;
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 620;
+}
+.tc-home > header > nav a {
+  color: var(--tc-text);
 }
 .tc-home > header > nav > button,
 .tc-home .tc-back {
@@ -84,7 +88,7 @@
 
 @media (max-width: 740px) {
   .tc-home > header {
-    height: 68px;
+    height: 70px;
   }
   .tc-brand {
     font-size: 23px;

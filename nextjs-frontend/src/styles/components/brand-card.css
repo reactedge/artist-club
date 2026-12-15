@@ -5,7 +5,13 @@
   box-shadow: 12px 12px 0 color-mix(in srgb, var(--artist-paper) 82%, var(--artist-ink));
 }
 
-.brand-card .brand-card__caption {
+.brand-card[data-slot="card-content"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-card > .brand-card__caption {
+  order: 1;
   padding: 18px 22px 20px;
   background: linear-gradient(110deg, var(--artist-ink), color-mix(in srgb, var(--artist-ink) 80%, var(--artist-clay)));
   color: var(--artist-paper);
@@ -28,4 +34,21 @@
   .brand-card__caption strong {
     font-size: 21px;
   }
+}
+
+.brand-card > .brand-card__caption {
+  position: relative;
+  padding-inline-end: clamp(92px, 30%, 136px);
+}
+
+.brand-card > .brand-card__caption::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(84px, 28%, 120px);
+  height: 96%;
+  background: url("/sculpture-flower.svg") right bottom / contain no-repeat;
+  opacity: 0.46;
+  pointer-events: none;
 }

@@ -22,23 +22,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     background: var(--tc-tint);
 }
 
-.tc-home > header {
-    width: min(90%, 1320px);
-    height: 84px;
-    position: relative;
-    z-index: 2;
-}
-
-.tc-home > header > nav {
-    gap: 34px;
-    font-size: 14px;
-    font-weight: 620;
-}
-
-.tc-home > header > nav a {
-    color: var(--tc-text);
-}
-
 .artist-page {
     overflow: hidden;
 }
@@ -335,16 +318,6 @@ body:has(.tc-home) .cookie-consent-reject:hover {
 }
 
 @media (max-width: 740px) {
-    .tc-home>header {
-        width: 90%;
-        height: 70px;
-    }
-
-    .tc-home > header > nav {
-        gap: 17px;
-        font-size: 12px;
-    }
-
     .artist-wrap {
         width: 86%;
     }
@@ -455,8 +428,12 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     margin-bottom: 0;
 }
 
-@media (max-width: 390px) {
-    .tc-home > header > nav {
-        gap: 9px;
+@media (max-width: 740px) {
+    .artist-hero__map > .brand-card__caption {
+        padding-inline-end: 22%;
+    }
+
+    .artist-hero__map > .brand-card__caption::after {
+        width: 21%;
     }
 }

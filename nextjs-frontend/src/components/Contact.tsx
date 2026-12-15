@@ -1,8 +1,9 @@
 import { TypographH1 } from "@/components/ui/advanced/typography";
+import contact from "../../../reactedge/trader/contracts/contactus/default.json";
 import ContactForm from "./ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
-import ContentCard from "@/app/directory/components/ContentCard";
+import { CardContent } from "@/components/ui/card";
 
 export default function Contact() {
   return (
@@ -20,13 +21,16 @@ export default function Contact() {
         </p>
         <Link href="/#trades">Browse trades <ArrowRight size={18} /></Link>
       </div>
-      <ContentCard>
-        <ContactForm />
-        <p className="tc-note">
-          Read our <Link href="/privacy">privacy policy</Link> to see how we
-          handle your message.
-        </p>
-      </ContentCard>
+      <CardContent variant="brand" className="tc-contact-card" role="region" aria-labelledby="contact-title">
+        <h2 className="brand-card__caption" id="contact-title">{contact.data.title}</h2>
+        <div className="tc-contact-body">
+          <ContactForm />
+          <p className="tc-note">
+            Read our <Link href="/privacy">privacy policy</Link> to see how we
+            handle your message.
+          </p>
+        </div>
+      </CardContent>
     </>
   );
 }

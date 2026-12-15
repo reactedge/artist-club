@@ -33,8 +33,7 @@
   border-top: 4px solid var(--tc-accent);
   box-shadow: 0 6px 22px var(--tc-shadow);
 }
-.tc-policy h2,
-.tc-info [data-contact-title] {
+.tc-policy h2 {
   color: var(--tc-text);
   font-size: 24px;
   font-weight: 720;

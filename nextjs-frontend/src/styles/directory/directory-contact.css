@@ -13,10 +13,31 @@
 }
 
 @media (max-width: 840px) {
+  .tc-contact-card {
+    margin-right: 12px;
+  }
+
   .tc-contact-copy::after {
     width: min(88%, 440px);
     margin: 0 0 0 auto;
   }
+}
+
+.tc-contact-card {
+  line-height: 1.6;
+}
+
+.tc-contact-body {
+  padding: clamp(18px, 3vw, 32px);
+}
+
+/* The card caption already displays the widget title. */
+.tc-contact-body [data-contact-title] {
+  display: none;
+}
+
+.tc-contact-body p {
+  color: var(--tc-muted);
 }
 
 .tc-info .reactedge-contactus {

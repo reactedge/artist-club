@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 72">
+  <defs>
+    <path id="petal" d="M0-2C-6-6-4-12 0-12S6-6 0-2Z"/>
+    <clipPath id="bust">
+      <path d="M39 72V67Q41 63 55 60Q60 58 59 51L52 52Q48 52 49 47L47 45L49 43L46 42L47 39L43 38Q42 37 44 35L49 29Q49 22 55 18C67 9 86 15 88 30Q90 41 78 49Q75 57 84 60L98 65L101 72Z"/>
+    </clipPath>
+  </defs>
+  <g fill="#e2bb79">
+    <path d="M64 19C49 25 42 13 27 16" fill="none" stroke="#e2bb79" stroke-width="1.6"/>
+    <path d="M45 18Q44 9 33 7Q35 16 45 18M50 20Q42 17 35 26Q46 27 50 20M54 20Q51 11 60 6Q60 16 54 20"/>
+    <g transform="translate(22 16) rotate(-12)">
+      <use href="#petal"/><use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+      <circle r="3" fill="#844d3f"/>
+    </g>
+  </g>
+  <g clip-path="url(#bust)" fill="#f4e3c9">
+    <path d="M40 11H61L56 25L67 34L59 49L40 55Z"/>
+    <path d="M63 11H76L71 28L58 24Z" fill="#dfaf89"/>
+    <path d="M77 12L90 20L83 28L73 27Z"/>
+    <path d="M60 26L71 29L68 33Z"/>
+    <path d="M69 35L76 30L80 41L70 45Z" fill="#dfa78c"/>
+    <path d="M78 30L90 28V37L82 41Z" fill="#e8c079"/>
+    <path d="M68 37L69 46L61 49Z"/>
+    <path d="M71 47L87 40L80 52L71 54Z"/>
+    <path d="M57 52L69 48L66 59L51 62Z" fill="#db9b83"/>
+    <path d="M71 56L80 54L85 62L68 60Z"/>
+    <path d="M36 66L65 61L59 73H36Z"/>
+    <path d="M67 62L79 63L75 73H61Z" fill="#e3b777"/>
+    <path d="M81 64L92 65L90 73H77Z" fill="#d99882"/>
+    <path d="M94 66L103 65V73H92Z"/>
+    <path d="M50 30Q54 27 60 31Q54 30 50 30M51 32L58 32Q54 36 51 32M48 44L54 44L48 45Z" fill="#67483f"/>
+  </g>
+  <g fill="#e3b777">
+    <path d="M88 46H95V53H88ZM103 63H111V71H103Z" opacity=".8"/>
+    <path d="M92 34H98V40H92ZM98 50H105V57H98ZM115 65H122V72H115Z" opacity=".45"/>
+    <path d="M89 56H96V63H89ZM108 54H114V60H108Z" fill="#d99882"/>
+    <path d="M103 39H108V44H103ZM118 49H123V54H118Z" opacity=".25"/>
+  </g>
+</svg>
