@@ -1,0 +1,47 @@
+[
+    {
+        "id": "home",
+        "label": "Home",
+        "url": "/",
+        "image": null,
+        "children": []
+    },
+    {
+        "id": "hero-product",
+        "label": "Hero Product",
+        "url": "#",
+        "image": null,
+        "children": [
+            {
+                "id": "hero-product-tiled",
+                "label": "Tiled Gallery",
+                "url": "/marco-lightweight-active-hoodie",
+                "image": null,
+                "children": []
+            },
+            {
+                "id": "hero-product-classic",
+                "label": "Classic Gallery",
+                "url": "/karissa-v-neck-tee",
+                "image": null,
+                "children": []
+            },
+            {
+                "image": {
+                    "src": "/media/navigation/solar-installation.webp",
+                    "alt": "Solar panels installed on a house in Dorset",
+                    "position": "left",
+                    "href": "/products-we-install",
+                    "label": "Explore the products we install"
+                }
+            }
+        ]
+    },
+    {
+        "id": "word-editor",
+        "label": "Word Editor",
+        "url": "/word-editor",
+        "image": null,
+        "children": []
+    }
+]

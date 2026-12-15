@@ -1,10 +1,10 @@
 /*!
 * @reactedge-signature
 * widget: sellerlisting
-* version: 0.0.4
+* version: 0.0.6
 * repository: git@github.com:reactedge/widget-sellerlisting.git
 * tag: unknown
-* commit: 43d365f696941b5936b52eb092894e36b23295ba
+* commit: 8ba1c9f7babb53ceb4840b093064366ecd218ffb
 * dirty: true
 */
 import { createContext as e, useContext as t, useEffect as n, useId as r, useState as i } from "react";
@@ -4182,7 +4182,8 @@ function $s(e) {
 	return Qs.get(e.toLowerCase()) ?? "M3 3h9l10 10-9 9L3 12ZM8 8h.1";
 }
 // src/components/WidgetSellerlisting/SpecialityFilter.tsx
-function ec({ titleId: e, choices: t, selected: n, select: r, vertical: i }) {
+function ec({ titleId: e, choices: t, selected: n, select: r, filterOrientation: i }) {
+	let s = i === "vertical";
 	return /* @__PURE__ */ a("section", {
 		className: "specialityFilter",
 		role: "group",
@@ -4190,14 +4191,14 @@ function ec({ titleId: e, choices: t, selected: n, select: r, vertical: i }) {
 		children: [{
 			name: "",
 			description: ""
-		}, ...t].map(({ name: t, description: s }, c) => /* @__PURE__ */ o("button", {
+		}, ...t].map(({ name: t, description: i }, c) => /* @__PURE__ */ o("button", {
 			type: "button",
 			"aria-pressed": n === t,
-			"aria-label": s ? t : void 0,
-			"aria-describedby": s ? `${e}-detail-${c}` : void 0,
+			"aria-label": i ? t : void 0,
+			"aria-describedby": i ? `${e}-detail-${c}` : void 0,
 			onClick: () => r(t),
 			children: [
-				i ? /* @__PURE__ */ a("span", {
+				s ? /* @__PURE__ */ a("span", {
 					"aria-hidden": "true",
 					children: String(c + 1).padStart(2, "0")
 				}) : /* @__PURE__ */ a("svg", {
@@ -4209,12 +4210,12 @@ function ec({ titleId: e, choices: t, selected: n, select: r, vertical: i }) {
 				}),
 				/* @__PURE__ */ o("span", {
 					className: "categoryLabel",
-					children: [t || (i ? "All categories" : "All trades"), s && /* @__PURE__ */ a("small", {
+					children: [t || (s ? "All categories" : "All trades"), i && /* @__PURE__ */ a("small", {
 						id: `${e}-detail-${c}`,
-						children: s
+						children: i
 					})]
 				}),
-				i && /* @__PURE__ */ a("span", {
+				s && /* @__PURE__ */ a("span", {
 					"aria-hidden": "true",
 					children: "↗"
 				})
@@ -4227,7 +4228,7 @@ function tc(e, t) {
 	return e ? "Search to see matching traders." : t ? t === 1 ? "1 seller" : `${t} sellers` : "No sellers found.";
 }
 function nc({ config: e }) {
-	let t = r(), n = Ks(), i = e.data.theme === "vertical", { waiting: s, visible: c, choices: l, selected: u, select: d } = Xs();
+	let t = r(), n = Ks(), { waiting: i, visible: s, choices: c, selected: l, select: u } = Xs();
 	return /* @__PURE__ */ o("section", {
 		className: "listing",
 		"data-theme": e.data.theme,
@@ -4240,19 +4241,19 @@ function nc({ config: e }) {
 					children: e.data.title
 				}), /* @__PURE__ */ a("p", {
 					role: "status",
-					children: tc(s, c.length)
+					children: tc(i, s.length)
 				})]
 			}),
-			l.length > 0 && /* @__PURE__ */ a(ec, {
+			c.length > 0 && /* @__PURE__ */ a(ec, {
 				titleId: t,
-				choices: l,
-				selected: u,
-				select: d,
-				vertical: i
+				choices: c,
+				selected: l,
+				select: u,
+				filterOrientation: e.data.theme
 			}),
-			c.length > 0 && /* @__PURE__ */ a("ul", {
+			s.length > 0 && /* @__PURE__ */ a("ul", {
 				className: "sellerGrid",
-				children: c.map((e) => /* @__PURE__ */ a(Zs, {
+				children: s.map((e) => /* @__PURE__ */ a(Zs, {
 					seller: e,
 					saved: n?.has(e.id)
 				}, e.id))

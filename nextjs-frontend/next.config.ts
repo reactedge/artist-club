@@ -18,21 +18,6 @@ export default async function nextConfig(): Promise<NextConfig> {
           as: "*.css",
         },
       },
-    },
-    images: {
-      remotePatterns: [
-        {
-          protocol: "https",
-          hostname: "images.unsplash.com",
-          pathname: "/photo-1579783902614-a3fb3927b6a5",
-        },
-        {
-          protocol: "https",
-          hostname: "www.reactedge.net",
-          pathname:
-            "/wp-content/themes/digitalrisedorset/images/**",
-        },
-      ],
-    },
+    }
   };
 }

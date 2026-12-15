@@ -4,7 +4,7 @@
 * version: 1.0.5
 * repository: git@github.com:reactedge/widget-megamenu.git
 * tag: unknown
-* commit: 91d27cb01439390e309a79577ada8b9e34d1eeb8
+* commit: 9366aa6e6a699577610bb30dfa4e9939c2b80744
 * dirty: true
 */
 import { createContext as e, useCallback as t, useContext as n, useEffect as r, useRef as i, useState as a, useSyncExternalStore as o } from "react";

@@ -1,7 +1,7 @@
 {
   "widget": "sellerfinder",
-  "version": "0.0.7",
-  "hash": "sha256-1CRCxda1xMjtbdYyclE1DHCa1A3Pmw9M+ItjxsKkuLc=",
+  "version": "0.0.9",
+  "hash": "sha256-566QfuSbw1HxMkUqH3ElmzWwMEe79awfu9KwicxBgiI=",
   "filename": "index.js",
-  "built_at": "2026-12-15T11:44:26.887Z"
+  "built_at": "2026-12-15T16:49:39.771Z"
 }

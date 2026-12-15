@@ -1,13 +1,1 @@
-{
-  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>Can a digital painting become a physical print?</summary><p class=\"categoryfaq__answer\">Yes. Tell the artist the intended print dimensions before work begins so they can plan the file size and composition.</p></details></li><li class=\"categoryfaq__item\"><details><summary>What should I include in an illustration brief?</summary><p class=\"categoryfaq__answer\">Describe the subject, audience and where the illustration will appear. Include the dimensions, deadline and any space needed for text.</p></details></li></ul></section></div>",
-  "bootstrap": [
-    {
-      "question": "Can a digital painting become a physical print?",
-      "answer": "Yes. Tell the artist the intended print dimensions before work begins so they can plan the file size and composition."
-    },
-    {
-      "question": "What should I include in an illustration brief?",
-      "answer": "Describe the subject, audience and where the illustration will appear. Include the dimensions, deadline and any space needed for text."
-    }
-  ]
-}
+{"html":"<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>Can a digital painting become a physical print?</summary><p class=\"categoryfaq__answer\">Yes. Tell the artist the intended print dimensions before work begins so they can plan the file size and composition.</p></details></li><li class=\"categoryfaq__item\"><details><summary>What should I include in an illustration brief?</summary><p class=\"categoryfaq__answer\">Describe the subject, audience and where the illustration will appear. Include the dimensions, deadline and any space needed for text.</p></details></li></ul></section></div>","bootstrap":[{"question":"Can a digital painting become a physical print?","answer":"Yes. Tell the artist the intended print dimensions before work begins so they can plan the file size and composition."},{"question":"What should I include in an illustration brief?","answer":"Describe the subject, audience and where the illustration will appear. Include the dimensions, deadline and any space needed for text."}]}

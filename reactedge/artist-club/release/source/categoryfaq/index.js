@@ -4,8 +4,8 @@
 * version: 0.0.3
 * repository: git@github.com:reactedge/widget-categoryfaq.git
 * tag: unknown
-* commit: 51114d5ff61c5a1fb0b189dbc7cf1a83ac8e6e3c
-* dirty: true
+* commit: 1a99474b373b2a264088a027c25a205ca9d78c01
+* dirty: false
 */
 import { createContext as e, useContext as t } from "react";
 import { jsx as n, jsxs as r } from "react/jsx-runtime";

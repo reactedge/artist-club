@@ -1,13 +1,1 @@
-{
-  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>How do I find a photographer for a particular subject?</summary><p class=\"categoryfaq__answer\">Choose Landscape, Portrait or Wildlife in the homepage search. Select Photography in the listing to see photographers across all three subjects.</p></details></li><li class=\"categoryfaq__item\"><details><summary>What should I ask about a print?</summary><p class=\"categoryfaq__answer\">Ask for the image dimensions, paper finish and border width. Check whether the quoted size includes a mount or frame.</p></details></li></ul></section></div>",
-  "bootstrap": [
-    {
-      "question": "How do I find a photographer for a particular subject?",
-      "answer": "Choose Landscape, Portrait or Wildlife in the homepage search. Select Photography in the listing to see photographers across all three subjects."
-    },
-    {
-      "question": "What should I ask about a print?",
-      "answer": "Ask for the image dimensions, paper finish and border width. Check whether the quoted size includes a mount or frame."
-    }
-  ]
-}
+{"html":"<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>How do I find a photographer for a particular subject?</summary><p class=\"categoryfaq__answer\">Choose Landscape, Portrait or Wildlife in the homepage search. Select Photography in the listing to see photographers across all three subjects.</p></details></li><li class=\"categoryfaq__item\"><details><summary>What should I ask about a print?</summary><p class=\"categoryfaq__answer\">Ask for the image dimensions, paper finish and border width. Check whether the quoted size includes a mount or frame.</p></details></li></ul></section></div>","bootstrap":[{"question":"How do I find a photographer for a particular subject?","answer":"Choose Landscape, Portrait or Wildlife in the homepage search. Select Photography in the listing to see photographers across all three subjects."},{"question":"What should I ask about a print?","answer":"Ask for the image dimensions, paper finish and border width. Check whether the quoted size includes a mount or frame."}]}

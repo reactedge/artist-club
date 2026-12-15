@@ -1,13 +1,1 @@
-{
-  "html": "<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>How does stained glass differ from fused glass?</summary><p class=\"categoryfaq__answer\">Stained glass panels often join separate pieces with lead or copper foil. Fused glass combines pieces in a kiln, allowing colours and shapes to overlap.</p></details></li><li class=\"categoryfaq__item\"><details><summary>How can I show an artist the light in my window?</summary><p class=\"categoryfaq__answer\">Share photographs of the window at different times of day and note which direction it faces. Include a view of what sits behind the glass.</p></details></li></ul></section></div>",
-  "bootstrap": [
-    {
-      "question": "How does stained glass differ from fused glass?",
-      "answer": "Stained glass panels often join separate pieces with lead or copper foil. Fused glass combines pieces in a kiln, allowing colours and shapes to overlap."
-    },
-    {
-      "question": "How can I show an artist the light in my window?",
-      "answer": "Share photographs of the window at different times of day and note which direction it faces. Include a view of what sits behind the glass."
-    }
-  ]
-}
+{"html":"<div class=\"reactedge-categoryfaq\"><section class=\"categoryfaq\"><ul class=\"categoryfaq__list\"><li class=\"categoryfaq__item\"><details><summary>How does stained glass differ from fused glass?</summary><p class=\"categoryfaq__answer\">Stained glass panels often join separate pieces with lead or copper foil. Fused glass combines pieces in a kiln, allowing colours and shapes to overlap.</p></details></li><li class=\"categoryfaq__item\"><details><summary>How can I show an artist the light in my window?</summary><p class=\"categoryfaq__answer\">Share photographs of the window at different times of day and note which direction it faces. Include a view of what sits behind the glass.</p></details></li></ul></section></div>","bootstrap":[{"question":"How does stained glass differ from fused glass?","answer":"Stained glass panels often join separate pieces with lead or copper foil. Fused glass combines pieces in a kiln, allowing colours and shapes to overlap."},{"question":"How can I show an artist the light in my window?","answer":"Share photographs of the window at different times of day and note which direction it faces. Include a view of what sits behind the glass."}]}

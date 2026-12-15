@@ -1,10 +1,10 @@
 /*!
 * @reactedge-signature
 * widget: sellerfinder
-* version: 0.0.7
+* version: 0.0.9
 * repository: git@github.com:reactedge/widget-sellerfinder.git
 * tag: unknown
-* commit: 7b7638c16058212524dc9bb3e58426574e2a6681
+* commit: 191dc98db3b828ba9659e52c3db4af8bf43e8ce4
 * dirty: true
 */
 import { Children as e, PureComponent as t, cloneElement as n, createContext as r, createRef as i, isValidElement as a, memo as o, useContext as s, useEffect as c, useMemo as l, useRef as u, useState as d } from "react";
