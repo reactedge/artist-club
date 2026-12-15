@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { createBrowserStorage } from "@/lib/browserStorage";
-import "./CookieConsent.css";
+import "@/styles/components/CookieConsent.css";
 
 const consentStorage = createBrowserStorage("analytics-consent", "rejected");
 

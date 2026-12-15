@@ -1,0 +1,13 @@
+.tc-home,
+body:has(.tc-home) .cookie-consent {
+  --tc-text: var(--artist-ink);
+  --tc-muted: var(--artist-muted);
+  --tc-accent: var(--artist-clay);
+  --tc-action: var(--artist-clay);
+  --tc-action-hover: color-mix(in srgb, var(--artist-clay) 78%, var(--artist-ink));
+  --tc-tint: var(--muted);
+  --tc-border: var(--border);
+  --tc-divider: color-mix(in srgb, var(--artist-paper) 58%, var(--artist-ink));
+  --tc-highlight: var(--artist-clay);
+  --tc-shadow: color-mix(in srgb, var(--artist-ink) 16%, transparent);
+}

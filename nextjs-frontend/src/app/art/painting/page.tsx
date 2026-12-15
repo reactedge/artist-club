@@ -4,9 +4,9 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import SiteHeader from "@/app/directory/components/SiteHeader";
 import SiteFooter from "@/app/directory/components/SiteFooter";
-import "../../directory/styles/directory.css";
-import "../../artist-home.css";
-import "./painting.css";
+import "@/styles/directory/directory.css";
+import "@/styles/artist-home.css";
+import "@/styles/painting.css";
 
 const mediums = [
   {
@@ -46,7 +46,7 @@ export default function PaintingPage() {
         <nav className="painting-breadcrumbs artist-wrap" aria-label="Breadcrumb">
           <Link href="/">Artist Club</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/#artforms">Art forms</Link>
+          <Link href="/#artists">Art forms</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Painting</span>
         </nav>

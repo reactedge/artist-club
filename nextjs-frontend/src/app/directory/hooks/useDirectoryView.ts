@@ -1,3 +1,4 @@
+import { artists } from "../data/artists";
 import { useEffect, useSyncExternalStore } from "react";
 import { connectSellerResults } from "../integrations/directoryEvents";
 
@@ -11,17 +12,18 @@ function isSavedView() {
 }
 
 function showSaved(only: boolean) {
-  window.location.hash = only ? "saved" : "trades";
-  const trades = document.getElementById("trades");
-  trades?.focus({ preventScroll: true });
-  trades?.scrollIntoView();
+  const target = only ? "saved" : "artists";
+  window.location.hash = target;
+  const results = document.getElementById(target);
+  results?.focus({ preventScroll: true });
+  results?.scrollIntoView();
 }
 
 export function useDirectoryView() {
   const savedOnly = useSyncExternalStore(subscribeToView, isSavedView, () => false);
 
-  useEffect(() => connectSellerResults(() => {
-    if (isSavedView()) window.location.hash = "trades";
+  useEffect(() => connectSellerResults(artists, () => {
+    if (isSavedView()) window.location.hash = "artists";
   }), []);
 
   return { savedOnly, showSaved };

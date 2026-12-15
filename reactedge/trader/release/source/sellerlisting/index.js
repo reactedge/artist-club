@@ -4,7 +4,7 @@
 * version: 0.0.4
 * repository: git@github.com:reactedge/widget-sellerlisting.git
 * tag: unknown
-* commit: 22325c5324cf9f257ecb7387c3fc7d3567a84a67
+* commit: 3cd6cc3164bb9107baa4a1504264a8c124d7d7ed
 * dirty: true
 */
 import { createContext as e, useContext as t, useEffect as n, useId as r, useState as i } from "react";
@@ -3956,7 +3956,10 @@ function Fs(e, t) {
 	return /* @__PURE__ */ fa(e, t);
 }
 // src/bootstrap/config/ConfigSchema.ts
-var Is = os({ data: as({ title: X().trim().min(1) }) });
+var Is = os({ data: as({
+	title: X().trim().min(1),
+	theme: fs(["default", "vertical"]).optional()
+}) });
 function Ls(e) {
 	return Is.parse(e);
 }
@@ -4072,30 +4075,47 @@ var Q = X().trim().min(1), Js = as({ sellers: rs(as({
 	distance: Yo().nonnegative().nullish()
 }).transform(({ category: e, categories: t, ...n }) => ({
 	...n,
+	category: e,
 	specialities: [.../* @__PURE__ */ new Set([e, ...t ?? []])]
 }))).refine((e) => new Set(e.map((e) => e.id)).size === e.length) });
 // src/hooks/useSellerResults.ts
-function Ys() {
-	let [e, t] = i(null), [r, a] = i("");
+function Ys(e, t) {
+	if (!t) return [...new Set(e.flatMap((e) => e.specialities))].sort((e, t) => e.localeCompare(t)).map((e) => ({
+		name: e,
+		description: ""
+	}));
+	let n = /* @__PURE__ */ new Map();
+	for (let { category: t, specialities: r } of e) {
+		let e = n.get(t) ?? /* @__PURE__ */ new Set();
+		for (let n of r) n !== t && e.add(n);
+		n.set(t, e);
+	}
+	return [...n].sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => ({
+		name: e,
+		description: [...t].sort((e, t) => e.localeCompare(t)).join(" · ")
+	}));
+}
+function Xs(e) {
+	let [t, r] = i(null), [a, o] = i("");
 	n(() => {
 		function e(e) {
 			if (!(e instanceof CustomEvent)) return;
-			let n = Js.safeParse(e.detail);
-			n.success && (t(n.data.sellers), a(""));
+			let t = Js.safeParse(e.detail);
+			t.success && (r(t.data.sellers), o(""));
 		}
 		return window.addEventListener("reactedge:seller-results", e), window.dispatchEvent(new CustomEvent("reactedge:request-seller-results")), () => window.removeEventListener("reactedge:seller-results", e);
 	}, []);
-	let o = e ?? [], s = [...new Set(o.flatMap((e) => e.specialities))].sort((e, t) => e.localeCompare(t)), c = r ? o.filter((e) => e.specialities.includes(r)) : o;
+	let s = t ?? [], c = Ys(s, e), l = a ? s.filter((t) => e ? t.category === a : t.specialities.includes(a)) : s;
 	return {
-		waiting: e === null,
-		visible: c,
-		choices: s,
-		selected: r,
-		select: a
+		waiting: t === null,
+		visible: l,
+		choices: c,
+		selected: a,
+		select: o
 	};
 }
 // src/components/WidgetSellerlisting/SellerCard.tsx
-function Xs({ seller: e, saved: t }) {
+function Zs({ seller: e, saved: t }) {
 	let [n, ...r] = e.specialities;
 	return /* @__PURE__ */ o("li", {
 		className: "sellerCard",
@@ -4135,9 +4155,9 @@ function Xs({ seller: e, saved: t }) {
 	});
 }
 // src/components/WidgetSellerlisting/specialityIcon.ts
-var Zs = /* @__PURE__ */ new Map();
+var Qs = /* @__PURE__ */ new Map();
 function $(e, t) {
-	for (let n of e) Zs.set(n.toLowerCase(), t);
+	for (let n of e) Qs.set(n.toLowerCase(), t);
 }
 $([""], "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"), $(["Plumbers", "Plumbing"], "M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15a4 4 0 0 0 4 4"), $(["Bathrooms"], "M2 12h20M4 12V6a3 3 0 0 1 6 0M3 12l2 7h14l2-7M6 19v2m12-2v2"), $(["Kitchens"], "M3 9h18M5 9v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M7 6h10m-7 0V4h4v2"), $(["Boilers", "Central heating"], "M12 2c1 6-7 8-7 13a7 7 0 0 0 14 0c0-3-1-5-3-7l-1 4c0-5-1-8-3-10Zm0 20q-6-2 0-9 6 7 0 9Z"), $([
 	"Electricians",
@@ -4162,37 +4182,59 @@ $([""], "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"), $(["Plumbers", "P
 	"Painting",
 	"Spray finishes"
 ], "M3 3h15v6H3ZM18 6h3v7h-9v3m-2 0h4v6h-4Z"), $(["Landscapers", "Garden design"], "M20 3C14 6 4 3 4 14a6 6 0 0 0 6 6C21 20 19 9 20 3ZM3 21l12-12"), $(["Fencing", "Decking"], "M4 21V6l2-3 2 3v15Zm12 0V6l2-3 2 3v15ZM8 9h8m-8 7h8"), $(["Dustless sanding"], "M3 14h18v6H3ZM6 14V9h12v5M9 9V5h6v4");
-function Qs(e) {
-	return Zs.get(e.toLowerCase()) ?? "M3 3h9l10 10-9 9L3 12ZM8 8h.1";
+function $s(e) {
+	return Qs.get(e.toLowerCase()) ?? "M3 3h9l10 10-9 9L3 12ZM8 8h.1";
 }
 // src/components/WidgetSellerlisting/SpecialityFilter.tsx
-function $s({ titleId: e, choices: t, selected: n, select: r }) {
+function ec({ titleId: e, choices: t, selected: n, select: r, vertical: i }) {
 	return /* @__PURE__ */ a("section", {
 		className: "specialityFilter",
 		role: "group",
 		"aria-labelledby": e,
-		children: ["", ...t].map((e) => /* @__PURE__ */ o("button", {
+		children: [{
+			name: "",
+			description: ""
+		}, ...t].map(({ name: t, description: s }, c) => /* @__PURE__ */ o("button", {
 			type: "button",
-			"aria-pressed": n === e,
-			onClick: () => r(e),
-			children: [/* @__PURE__ */ a("svg", {
-				viewBox: "0 0 24 24",
-				width: "36",
-				height: "36",
-				"aria-hidden": "true",
-				children: /* @__PURE__ */ a("path", { d: Qs(e) })
-			}), e || "All trades"]
-		}, e))
+			"aria-pressed": n === t,
+			"aria-label": s ? t : void 0,
+			"aria-describedby": s ? `${e}-detail-${c}` : void 0,
+			onClick: () => r(t),
+			children: [
+				i ? /* @__PURE__ */ a("span", {
+					"aria-hidden": "true",
+					children: String(c + 1).padStart(2, "0")
+				}) : /* @__PURE__ */ a("svg", {
+					viewBox: "0 0 24 24",
+					width: "36",
+					height: "36",
+					"aria-hidden": "true",
+					children: /* @__PURE__ */ a("path", { d: $s(t) })
+				}),
+				i ? /* @__PURE__ */ o("span", {
+					className: "categoryLabel",
+					children: [t || "All categories", s && /* @__PURE__ */ a("small", {
+						id: `${e}-detail-${c}`,
+						children: s
+					})]
+				}) : t || "All trades",
+				i && /* @__PURE__ */ a("span", {
+					"aria-hidden": "true",
+					children: "↗"
+				})
+			]
+		}, t))
 	});
 }
 // src/components/WidgetSellerlisting.tsx
-function ec(e, t) {
+function tc(e, t) {
 	return e ? "Search to see matching traders." : t ? t === 1 ? "1 seller" : `${t} sellers` : "No sellers found.";
 }
-function tc({ config: e }) {
-	let t = r(), n = Ks(), { waiting: i, visible: s, choices: c, selected: l, select: u } = Ys();
+function nc({ config: e }) {
+	let t = r(), n = Ks(), i = e.data.theme === "vertical", { waiting: s, visible: c, choices: l, selected: u, select: d } = Xs(i);
 	return /* @__PURE__ */ o("section", {
 		className: "listing",
+		"data-theme": e.data.theme,
 		"aria-labelledby": t,
 		children: [
 			/* @__PURE__ */ o("header", {
@@ -4202,18 +4244,19 @@ function tc({ config: e }) {
 					children: e.data.title
 				}), /* @__PURE__ */ a("p", {
 					role: "status",
-					children: ec(i, s.length)
+					children: tc(s, c.length)
 				})]
 			}),
-			c.length > 0 && /* @__PURE__ */ a($s, {
+			l.length > 0 && /* @__PURE__ */ a(ec, {
 				titleId: t,
-				choices: c,
-				selected: l,
-				select: u
+				choices: l,
+				selected: u,
+				select: d,
+				vertical: i
 			}),
-			s.length > 0 && /* @__PURE__ */ a("ul", {
+			c.length > 0 && /* @__PURE__ */ a("ul", {
 				className: "sellerGrid",
-				children: s.map((e) => /* @__PURE__ */ a(Xs, {
+				children: c.map((e) => /* @__PURE__ */ a(Zs, {
 					seller: e,
 					saved: n?.has(e.id)
 				}, e.id))
@@ -4222,24 +4265,24 @@ function tc({ config: e }) {
 	});
 }
 // src/activity/Context/useActivityContext.ts
-function nc() {
+function rc() {
 	let e = t(Bs);
 	if (!e) throw Error("useInstanceState must be used within InstanceStateProvider");
 	return e;
 }
 // src/bootstrap/WidgetWrapper.tsx
-var rc = ({ contract: e }) => {
-	let t = zs(e, nc());
-	return /* @__PURE__ */ a(tc, { config: t });
+var ic = ({ contract: e }) => {
+	let t = zs(e, rc());
+	return /* @__PURE__ */ a(nc, { config: t });
 };
 // src/bootstrap/widget-root.tsx
-function ic({ contract: e, bootstrap: t, hostElement: n }) {
+function ac({ contract: e, bootstrap: t, hostElement: n }) {
 	return /* @__PURE__ */ a("section", {
 		"aria-label": "Seller listing",
 		className: `reactedge-${Rs}`,
 		children: /* @__PURE__ */ a(Ws, {
 			...n ? { hostElement: n } : {},
-			children: /* @__PURE__ */ a(rc, {
+			children: /* @__PURE__ */ a(ic, {
 				contract: e,
 				bootstrap: t
 			})
@@ -4247,24 +4290,24 @@ function ic({ contract: e, bootstrap: t, hostElement: n }) {
 	});
 }
 // src/bootstrap/view/Widget.tsx
-function ac({ container: e, contract: t, bootstrap: n, hydrate: r = !1 }) {
-	let i = /* @__PURE__ */ a(ic, {
+function oc({ container: e, contract: t, bootstrap: n, hydrate: r = !1 }) {
+	let i = /* @__PURE__ */ a(ac, {
 		contract: t,
 		bootstrap: n
 	});
 	r ? c(e, i) : s(e).render(i);
 }
 // src/bootstrap/view/WidgetView.tsx
-var oc = ({ contract: e }) => {
+var sc = ({ contract: e }) => {
 	let t = zs(e);
-	return /* @__PURE__ */ a(tc, { config: t });
+	return /* @__PURE__ */ a(nc, { config: t });
 };
 // src/bootstrap/widget-ssr-component.tsx
-function sc({ contract: e }) {
+function cc({ contract: e }) {
 	return /* @__PURE__ */ a("section", {
 		"aria-label": "Seller listing",
 		className: `reactedge-${Rs}`,
-		children: /* @__PURE__ */ a(oc, { contract: e })
+		children: /* @__PURE__ */ a(sc, { contract: e })
 	});
 }
-export { ac as Widget, sc as WidgetComponent };
+export { oc as Widget, cc as WidgetComponent };

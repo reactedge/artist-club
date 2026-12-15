@@ -1,0 +1,61 @@
+.tc-columns:has(.tc-contact-copy) {
+  width: min(94%, 1400px);
+  align-items: end;
+}
+
+.tc-contact-copy::after {
+  content: "";
+  display: block;
+  margin-top: 24px;
+  aspect-ratio: 840 / 510;
+  background: url("/poole.svg") center / contain no-repeat;
+  border-radius: 0 0 16px 16px;
+}
+
+@media (max-width: 840px) {
+  .tc-contact-copy::after {
+    width: min(88%, 440px);
+    margin: 0 0 0 auto;
+  }
+}
+
+.tc-info .reactedge-contactus {
+  --cta-bg: var(--tc-action);
+  --cta-bg-hover: var(--tc-action-hover);
+  --cta-color: white;
+  --cta-radius: 9px;
+  --cta-width: auto;
+  --cta-padding: 12px 28px;
+  --cta-font-size: 16px;
+}
+.tc-info .reactedge-contactus > .intro {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+.tc-info .reactedge-contactus :is(input, select, textarea) {
+  border: 1px solid var(--tc-border);
+  border-radius: 9px;
+  background-image: none;
+  appearance: auto;
+}
+.tc-info .reactedge-contactus textarea {
+  min-height: 120px;
+}
+.tc-info .reactedge-contactus :focus-visible {
+  outline: 2px solid var(--tc-accent);
+  outline-offset: 2px;
+}
+.tc-info [data-contact-submit] {
+  min-height: 44px;
+  border: 0;
+  font-weight: 600;
+}
+.tc-info [data-contact-submit]:enabled:hover {
+  background: var(--tc-action-hover);
+}
+.tc-info [data-contact-submit]:disabled {
+  background: var(--tc-divider);
+  color: var(--tc-muted);
+  cursor: not-allowed;
+}

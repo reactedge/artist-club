@@ -4170,7 +4170,11 @@ function ac(e, t) {
 	return /* @__PURE__ */ _a(e, t);
 }
 // src/domain/seller.types.ts
-var oc = ["cafe", "tradesman"], sc = [
+var oc = [
+	"cafe",
+	"tradesman",
+	"artist"
+], sc = [
 	10,
 	50,
 	200,
@@ -8208,7 +8212,7 @@ function _f(e) {
 	return e.toLowerCase() === "gb" ? "miles" : "km";
 }
 // src/components/SellerListing/Map/mapThemes.ts
-var vf = "#F7F4EE", yf = "#233F78", bf = "#8B304A", xf = "#FF782D", Sf = {
+var vf = "#F7F4EE", yf = "#233F78", bf = "#8B304A", xf = "#FF782D", Sf = "#9C554E", Cf = {
 	backgroundColor: vf,
 	mapTypeControl: !1,
 	streetViewControl: !1,
@@ -8269,22 +8273,27 @@ var vf = "#F7F4EE", yf = "#233F78", bf = "#8B304A", xf = "#FF782D", Sf = {
 			stylers: [{ visibility: "off" }]
 		}
 	]
-}, Cf = {
+}, wf = {
+	artist: {
+		options: Cf,
+		markerOptions: Ef(Sf),
+		appearance: "muted"
+	},
 	cafe: {
-		options: Sf,
-		markerOptions: Tf(bf),
+		options: Cf,
+		markerOptions: Ef(bf),
 		appearance: "muted"
 	},
 	tradesman: {
-		options: Sf,
-		markerOptions: Tf(xf),
+		options: Cf,
+		markerOptions: Ef(xf),
 		appearance: "muted"
 	}
 };
-function wf(e) {
-	return e ? Cf[e] : void 0;
-}
 function Tf(e) {
+	return e ? wf[e] : void 0;
+}
+function Ef(e) {
 	let t = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="28" viewBox="0 0 28 36">
     <path d="M14 34C11 30 1 21 1 14a13 13 0 1 1 26 0c0 7-10 16-13 20Z" fill="${e}" stroke="white" stroke-width="2"/>
     <circle cx="14" cy="14" r="5" fill="${vf}"/>
@@ -8292,7 +8301,7 @@ function Tf(e) {
 	return { icon: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(t)}` };
 }
 // src/components/SellerListing/Map/SellerInfo.tsx
-function Ef({ seller: e, unitLabel: t, onClose: n }) {
+function Df({ seller: e, unitLabel: t, onClose: n }) {
 	return /* @__PURE__ */ p(qu, {
 		position: {
 			lat: e.lat,
@@ -8323,8 +8332,8 @@ function Ef({ seller: e, unitLabel: t, onClose: n }) {
 	});
 }
 // src/components/SellerListing/Map/SellerMarkers.tsx
-function Df({ sellers: e, config: t }) {
-	let [n, r] = d(null), i = e.find((e) => e.id === n), a = wf(t.data.mapTheme)?.markerOptions;
+function Of({ sellers: e, config: t }) {
+	let [n, r] = d(null), i = e.find((e) => e.id === n), a = Tf(t.data.mapTheme)?.markerOptions;
 	return /* @__PURE__ */ m(f, { children: [e.map((e, t) => /* @__PURE__ */ p(Ol, {
 		options: {
 			...a,
@@ -8336,21 +8345,21 @@ function Df({ sellers: e, config: t }) {
 			lng: e.lng
 		},
 		onClick: () => r(e.id)
-	}, e.id)), i && /* @__PURE__ */ p(Ef, {
+	}, e.id)), i && /* @__PURE__ */ p(Df, {
 		seller: i,
 		unitLabel: _f(t.data.country),
 		onClose: () => r(null)
 	})] });
 }
 // src/state/Translation/useTranslationState.ts
-function Of() {
+function kf() {
 	let e = s(Sc);
 	if (!e) throw Error("useTranslationState must be used within TranslationStateProvider");
 	return e;
 }
 // src/components/SellerListing/Map.tsx
-function kf({ sellers: e, currentCenter: t, config: n }) {
-	let [r, i] = d(!1), a = n.integrations.googleMaps?.apiKey, { t: o } = Of(), s = wf(n.data.mapTheme);
+function Af({ sellers: e, currentCenter: t, config: n }) {
+	let [r, i] = d(!1), a = n.integrations.googleMaps?.apiKey, { t: o } = kf(), s = Tf(n.data.mapTheme);
 	if (a === void 0) return null;
 	let c = r ? /* @__PURE__ */ p("p", {
 		role: "alert",
@@ -8374,7 +8383,7 @@ function kf({ sellers: e, currentCenter: t, config: n }) {
 				},
 				center: t,
 				zoom: n.data.zoom,
-				children: /* @__PURE__ */ p(Df, {
+				children: /* @__PURE__ */ p(Of, {
 					sellers: e,
 					config: n
 				})
@@ -8383,8 +8392,8 @@ function kf({ sellers: e, currentCenter: t, config: n }) {
 	});
 }
 // src/components/SellerListing/SellerSearch.tsx
-function Af({ onSearch: e, config: t }) {
-	let n = l(() => mf(t.data.sellers), [t.data.sellers]), [r, i] = d(""), [a, o] = d(""), [s, c] = d(sc[0]), [u, f] = d(!1), [h, g] = d(null), { t: _ } = Of();
+function jf({ onSearch: e, config: t }) {
+	let n = l(() => mf(t.data.sellers), [t.data.sellers]), [r, i] = d(""), [a, o] = d(""), [s, c] = d(sc[0]), [u, f] = d(!1), [h, g] = d(null), { t: _ } = kf();
 	async function v(t) {
 		if (t.preventDefault(), !(u || !n.length && !a.trim())) {
 			f(!0), g(null);
@@ -8447,8 +8456,8 @@ function Af({ onSearch: e, config: t }) {
 	});
 }
 // src/components/SellerListing/SellerResultsCards.tsx
-function jf({ sellers: e, config: t }) {
-	let { t: n } = Of();
+function Mf({ sellers: e, config: t }) {
+	let { t: n } = kf();
 	return e.length === 0 ? /* @__PURE__ */ p("p", {
 		className: "sellerResults__empty",
 		children: n("No sellers found within the selected distance.")
@@ -8505,39 +8514,39 @@ function jf({ sellers: e, config: t }) {
 	});
 }
 // src/components/SellerListing/specialityIcon.ts
-var Mf = /* @__PURE__ */ new Map();
-function Nf(e, t) {
-	for (let n of e) Mf.set(n.toLowerCase(), t);
+var Nf = /* @__PURE__ */ new Map();
+function Pf(e, t) {
+	for (let n of e) Nf.set(n.toLowerCase(), t);
 }
-Nf(["Plumbers", "Bathrooms"], "M2 12h20M4 12V6a3 3 0 0 1 6 0M3 12l2 7h14l2-7M6 19v2m12-2v2"), Nf(["Kitchens"], "M3 9h18M5 9v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M7 6h10m-7 0V4h4v2"), Nf(["Boilers", "Central heating"], "M12 2c1 6-7 8-7 13a7 7 0 0 0 14 0c0-3-1-5-3-7l-1 4c0-5-1-8-3-10Zm0 20q-6-2 0-9 6 7 0 9Z"), Nf([
+Pf(["Plumbers", "Bathrooms"], "M2 12h20M4 12V6a3 3 0 0 1 6 0M3 12l2 7h14l2-7M6 19v2m12-2v2"), Pf(["Kitchens"], "M3 9h18M5 9v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M7 6h10m-7 0V4h4v2"), Pf(["Boilers", "Central heating"], "M12 2c1 6-7 8-7 13a7 7 0 0 0 14 0c0-3-1-5-3-7l-1 4c0-5-1-8-3-10Zm0 20q-6-2 0-9 6 7 0 9Z"), Pf([
 	"Electricians",
 	"Rewiring",
 	"Electrical fault finding"
-], "M14 2 4 14h7l-1 8 10-12h-7Z"), Nf(["Solar panels"], "M12 2v2m-7 0 2 2m12-2-2 2M8 10a4 4 0 0 1 8 0M5 11h14l3 10H2ZM10 11 9 21m5-10 1 10M4 16h16"), Nf(["Battery storage"], "M2 6h18v12H2ZM22 10v4M5 12h4m-2-2v4m6-2h4"), Nf(["Sockets"], "M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0ZM12 18v4"), Nf(["Lighting"], "M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"), Nf([
+], "M14 2 4 14h7l-1 8 10-12h-7Z"), Pf(["Solar panels"], "M12 2v2m-7 0 2 2m12-2-2 2M8 10a4 4 0 0 1 8 0M5 11h14l3 10H2ZM10 11 9 21m5-10 1 10M4 16h16"), Pf(["Battery storage"], "M2 6h18v12H2ZM22 10v4M5 12h4m-2-2v4m6-2h4"), Pf(["Sockets"], "M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0ZM12 18v4"), Pf(["Lighting"], "M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"), Pf([
 	"Carpenters",
 	"Carpentry",
 	"Woodwork"
-], "m3 20 10-11 3 3L6 23ZM8 5l3-3 5 1 6 6-4 4Z"), Nf([
+], "m3 20 10-11 3 3L6 23ZM8 5l3-3 5 1 6 6-4 4Z"), Pf([
 	"Roofers",
 	"Pitched roofs",
 	"Outbuildings",
 	"Leadwork"
-], "M2 12 12 3l10 9M5 10v11h14V10M10 21v-7h4v7"), Nf([
+], "M2 12 12 3l10 9M5 10v11h14V10M10 21v-7h4v7"), Pf([
 	"Slating",
 	"Tiling",
 	"Patios",
 	"Paving"
-], "M3 3h18v18H3ZM3 9h18M3 15h18M12 3v6m0 6v6M7 9v6m10-6v6"), Nf([
+], "M3 3h18v18H3ZM3 9h18M3 15h18M12 3v6m0 6v6M7 9v6m10-6v6"), Pf([
 	"Decorators",
 	"Painting",
 	"Spray finishes"
-], "M3 3h15v6H3ZM18 6h3v7h-9v3m-2 0h4v6h-4Z"), Nf(["Landscapers", "Garden design"], "M20 3C14 6 4 3 4 14a6 6 0 0 0 6 6C21 20 19 9 20 3ZM3 21l12-12"), Nf(["Fencing", "Decking"], "M4 21V6l2-3 2 3v15Zm12 0V6l2-3 2 3v15ZM8 9h8m-8 7h8"), Nf(["Dustless sanding"], "M3 14h18v6H3ZM6 14V9h12v5M9 9V5h6v4");
-function Pf(e) {
-	return Mf.get(e.toLowerCase()) ?? "M3 3h9l10 10-9 9L3 12ZM8 8h.1";
+], "M3 3h15v6H3ZM18 6h3v7h-9v3m-2 0h4v6h-4Z"), Pf(["Landscapers", "Garden design"], "M20 3C14 6 4 3 4 14a6 6 0 0 0 6 6C21 20 19 9 20 3ZM3 21l12-12"), Pf(["Fencing", "Decking"], "M4 21V6l2-3 2 3v15Zm12 0V6l2-3 2 3v15ZM8 9h8m-8 7h8"), Pf(["Dustless sanding"], "M3 14h18v6H3ZM6 14V9h12v5M9 9V5h6v4");
+function Ff(e) {
+	return Nf.get(e.toLowerCase()) ?? "M3 3h9l10 10-9 9L3 12ZM8 8h.1";
 }
 // src/components/SellerListing/SpecialityButtons.tsx
-function Ff({ sellers: e, selected: t, onSelect: n }) {
-	let { t: r } = Of(), i = mf(e);
+function If({ sellers: e, selected: t, onSelect: n }) {
+	let { t: r } = kf(), i = mf(e);
 	return i.length > 0 && /* @__PURE__ */ p("section", {
 		className: "sellerSpecialities",
 		"aria-label": r("Filter results by speciality"),
@@ -8550,13 +8559,13 @@ function Ff({ sellers: e, selected: t, onSelect: n }) {
 				width: "18",
 				height: "18",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ p("path", { d: Pf(e) })
+				children: /* @__PURE__ */ p("path", { d: Ff(e) })
 			}), e]
 		}, e))
 	});
 }
 // src/Model/SellerResultsPublisher.ts
-var If = class {
+var Lf = class {
 	latest = null;
 	publish(e) {
 		this.latest = e, this.dispatchLatest();
@@ -8568,7 +8577,7 @@ var If = class {
 	dispatchLatest() {
 		this.latest !== null && window.dispatchEvent(new CustomEvent("reactedge:seller-results", { detail: { sellers: this.latest } }));
 	}
-}, Lf = class {
+}, Rf = class {
 	async geocodePostcode(e, t) {
 		let n = new google.maps.Geocoder(), r = t.toLowerCase() === "gb" ? e.toUpperCase().replace(/\s/g, "").replace(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/, "$1 $2") : e.trim();
 		return new Promise((e, i) => {
@@ -8594,8 +8603,8 @@ var If = class {
 	}
 };
 // src/hooks/useSellerSearch.ts
-function Rf(e) {
-	let t = l(() => new Lf(), []), [n, r] = d(e.data.sellers), [i] = d(() => new If());
+function zf(e) {
+	let t = l(() => new Rf(), []), [n, r] = d(e.data.sellers), [i] = d(() => new Lf());
 	c(() => i.listenForRequests(), [i]);
 	let [a, o] = d(""), s = l(() => a ? n.filter((e) => pf(e).includes(a)) : n, [n, a]), [u, f] = d(e.data.defaultCenter), p = l(() => new hf(e.data, t), [t, e.data]);
 	return {
@@ -8610,17 +8619,17 @@ function Rf(e) {
 	};
 }
 // src/components/WidgetSellerFinder.tsx
-function zf({ config: e }) {
-	let { listedSellers: t, selected: n, setSelected: r, currentCenter: i, handleSearch: a } = Rf(e), { showListing: o, collapsedListingLabel: s } = e.data, c = /* @__PURE__ */ p(jf, {
+function Bf({ config: e }) {
+	let { listedSellers: t, selected: n, setSelected: r, currentCenter: i, handleSearch: a } = zf(e), { showListing: o, collapsedListingLabel: s } = e.data, c = /* @__PURE__ */ p(Mf, {
 		sellers: t,
 		config: e
 	});
 	return /* @__PURE__ */ m(f, { children: [
-		/* @__PURE__ */ p(Af, {
+		/* @__PURE__ */ p(jf, {
 			onSearch: a,
 			config: e
 		}),
-		/* @__PURE__ */ p(kf, {
+		/* @__PURE__ */ p(Af, {
 			sellers: t,
 			currentCenter: i,
 			config: e
@@ -8634,7 +8643,7 @@ function zf({ config: e }) {
 					t.length,
 					")"
 				] }),
-				/* @__PURE__ */ p(Ff, {
+				/* @__PURE__ */ p(If, {
 					sellers: t,
 					selected: n,
 					onSelect: r
@@ -8645,20 +8654,20 @@ function zf({ config: e }) {
 	] });
 }
 // src/bootstrap/WidgetWrapper.tsx
-function Bf({ contract: e, runtime: t }) {
+function Vf({ contract: e, runtime: t }) {
 	let n = mc(e, t, xc());
 	return /* @__PURE__ */ p(Tc, {
 		translations: n.translations,
-		children: /* @__PURE__ */ p(zf, { config: n })
+		children: /* @__PURE__ */ p(Bf, { config: n })
 	});
 }
 // src/bootstrap/widget-root.tsx
-function Vf({ contract: e, runtime: t, hostElement: n }) {
+function Hf({ contract: e, runtime: t, hostElement: n }) {
 	return /* @__PURE__ */ p("div", {
 		className: `reactedge-${pc}`,
 		children: /* @__PURE__ */ p(bc, {
 			...n ? { hostElement: n } : {},
-			children: /* @__PURE__ */ p(Bf, {
+			children: /* @__PURE__ */ p(Vf, {
 				contract: e,
 				runtime: t
 			})
@@ -8666,7 +8675,7 @@ function Vf({ contract: e, runtime: t, hostElement: n }) {
 	});
 }
 // ../../packages/widget-build/shared-resources/framework/host.ts
-var Hf = class {
+var Uf = class {
 	styles;
 	constructor(e) {
 		this.styles = e;
@@ -8680,7 +8689,7 @@ var Hf = class {
 		let n = document.createElement("style");
 		n.textContent = t, e.appendChild(n);
 	}
-}, Uf = [
+}, Wf = [
 	":host,:root{--widget-font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;--widget-space-xs:4px;--widget-space-sm:8px;--widget-space-md:16px;--widget-space-lg:24px;--widget-color-text:#222;--widget-color-muted:#555;--widget-color-border:#ddd;--widget-color-bg:#fff;--widget-color-accent:#0793d1;--widget-shadow-sm:0 1px 3px #00000014;--widget-shadow-md:0 2px 6px #0000001f;--widget-radius-sm:4px;--widget-radius-md:8px}",
 	".sellerMap{width:100%;position:relative}.sellerMap__title{background:var(--widget-color-bg);color:var(--widget-color-text);box-shadow:var(--widget-shadow-card);z-index:5;pointer-events:none;border-radius:2px;padding:6px 12px;font-size:13px;font-weight:600;position:absolute;top:100px;left:12px}.sellerMap[data-theme=muted]{border:1px solid #dce1e8;border-radius:12px;overflow:hidden}.sellerMap[data-theme=muted] .sellerMap__title{font-family:var(--widget-font-family);color:#233f78;background:#f7f4ee;border-radius:20px;padding:8px 14px;top:12px;box-shadow:0 2px 6px #233f7826}",
 	".sellerFinderLoading{background:var(--background,#f7f4ee);min-height:400px;color:var(--primary,#233f78);border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:14px;font:600 1rem/1.5 system-ui,sans-serif;display:flex}@media (prefers-reduced-motion:no-preference){.sellerFinderLoading svg path:first-of-type{transform-origin:50%;animation:1s linear infinite sellerFinderSpin}}@keyframes sellerFinderSpin{to{transform:rotate(360deg)}}",
@@ -8691,16 +8700,16 @@ var Hf = class {
 	".sellerSearchForm{align-items:center;gap:var(--widget-space-sm);margin-bottom:var(--widget-space-lg);flex-wrap:wrap;display:flex}.sellerSearchForm:has(~.sellerListing[open]){display:none}.sellerSearchForm [role=alert]{flex-basis:100%}.sellerSearchForm__input{padding:var(--widget-space-sm);width:140px;font-size:14px}.sellerSearchForm__select{padding:var(--widget-space-sm);font-size:14px}.sellerSearchForm__button{cursor:pointer;padding:8px 14px;font-size:14px}"
 ];
 // src/bootstrap/mountHost.ts
-function Wf(e) {
-	let t = new Hf(Uf).getMountedHost(e);
+function Gf(e) {
+	let t = new Uf(Wf).getMountedHost(e);
 	return e.querySelectorAll(".sellerFinderLoading").forEach((e) => e.remove()), t;
 }
 // src/bootstrap/view/Widget.tsx
-function Gf({ container: e, contract: t, runtime: n }) {
-	let r = Wf(e);
-	_(r).render(/* @__PURE__ */ p(Vf, {
+function Kf({ container: e, contract: t, runtime: n }) {
+	let r = Gf(e);
+	_(r).render(/* @__PURE__ */ p(Hf, {
 		contract: t,
 		runtime: n
 	}));
 }
-export { Gf as Widget };
+export { Kf as Widget };

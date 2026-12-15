@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ReactEdgeProvider } from "@reactedge/nextjs-adapter/integrations";
-import "./globals.css";
+import "@/styles/globals.css";
 import { siteName } from "@/lib/page-metadata";
 import CookieConsent from "@/components/cookieconsent/CookieConsent";
 import { getSiteUrl } from "@/lib/site-config";

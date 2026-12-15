@@ -1,5 +1,5 @@
 import Link from "next/link";
-import "./Footer.module.css";
+import "@/styles/components/Footer.module.css";
 
 export default function Footer() {
     return (

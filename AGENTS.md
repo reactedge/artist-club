@@ -1,3 +1,11 @@
+## Next.js systems
+
+Use [nextjs-systems](.agents/skills/nextjs-systems/SKILL.md) for Next.js stylesheets and their imports. Keep site-owned CSS in `nextjs-frontend/src/styles/`, alongside `src/app/`.
+
+## JSX content
+
+Use [jsx-content](.agents/skills/jsx-content/SKILL.md) when building or refactoring Next.js page content and components.
+
 ## ReactEdge
 
 Use [reactedge-integration](.agents/skills/reactedge-integration/SKILL.md) for ReactEdge widget work. Never edit bundled widget code directly. ReactEdge owns bundle builds and SSR generation.

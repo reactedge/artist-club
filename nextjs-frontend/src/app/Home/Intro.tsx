@@ -1,0 +1,29 @@
+import IntroMap from "./Intro/IntroMap";
+import Ribbon from "./Intro/Ribbon";
+
+export default function Intro() {
+  return (
+    <section className="artist-hero" aria-labelledby="artist-title">
+      <div className="artist-wrap artist-hero__grid">
+        <div className="artist-hero__copy tc-finder-intro">
+          <p className="artist-eyebrow">Poole · Dorset · Made here</p>
+          <h1 id="artist-title">
+            Meet the artist
+            <br />
+            <em>behind the art.</em>
+          </h1>
+          <p className="artist-hero__lede">
+            Find local artists, visit the places they work, and bring creative people together around your project.
+          </p>
+          <a className="artist-button" href="#artists">
+            Explore art forms{" "}
+            <span aria-hidden="true">↘</span>
+          </a>
+          <p className="artist-hero__note">Independent hands. Local stories. Room to make.</p>
+        </div>
+        <IntroMap />
+      </div>
+      <Ribbon />
+    </section>
+  );
+}

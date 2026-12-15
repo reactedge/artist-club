@@ -1,4 +1,11 @@
-import { demoSellers } from "../data/listings";
+type ListingSeller = {
+  id: string;
+  name: string;
+  category: string;
+  categories?: string[];
+  description?: string;
+  website?: string;
+};
 
 export function connectBookmarks(sellerIds: string[], toggle: (id: string) => void) {
   function publishBookmarks() {
@@ -22,9 +29,9 @@ export function connectBookmarks(sellerIds: string[], toggle: (id: string) => vo
   };
 }
 
-export function connectSellerResults(onSearch: () => void) {
+export function connectSellerResults(sellers: readonly ListingSeller[], onSearch?: () => void) {
   // Seed the listing until the finder has a search result to replay.
-  const initialResults = { sellers: demoSellers };
+  const initialResults = { sellers };
   function publishInitialResults() {
     window.dispatchEvent(new CustomEvent("reactedge:seller-results", {
       detail: initialResults,
@@ -35,7 +42,7 @@ export function connectSellerResults(onSearch: () => void) {
     if (!(event instanceof CustomEvent) || !Array.isArray(event.detail?.sellers)) return;
     if (event.detail === initialResults) return;
     window.removeEventListener("reactedge:request-seller-results", publishInitialResults);
-    onSearch();
+    onSearch?.();
   }
 
   window.addEventListener("reactedge:seller-results", onResults);

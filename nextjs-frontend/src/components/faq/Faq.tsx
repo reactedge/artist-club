@@ -4,7 +4,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Categoryfaq } from "@reactedge/nextjs-adapter/components";
-import "./faq.css"
+import "@/styles/components/faq.css"
 
 interface FaqProps {
   title: string;

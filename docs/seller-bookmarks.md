@@ -1,6 +1,6 @@
 # Seller bookmarks
 
-The directory stores seller IDs under `trader-club:saved` in local storage.
+Artist Club stores artist IDs under `artist-club:saved` in local storage, separately from `trader-club:saved`. The homepage uses the full catalogue in `reactedge/trader/manifests/artistfinder.json`.
 Keep IDs stable and unique across catalogue updates. IDs must not contain
 `|`, which separates entries. The directory also reads older website URL
 entries and converts them on the next change.
@@ -18,7 +18,7 @@ supports the following window events.
 
 An empty array enables the controls when there are no bookmarks. The provider
 looks up IDs in the full SellerFinder catalogue so names and websites stay
-current and filtering never hides a trader from Saved. Unknown IDs are ignored.
+current and filtering never hides an artist from Saved. Unknown IDs are ignored.
 
 Opening `/#saved` reads this browser’s bookmarks. The link contains no seller
 IDs. The listing stays mounted while hidden so Back to results preserves
@@ -26,9 +26,9 @@ the filter. A new finder search returns the visitor to the listing.
 
 ## Browser checks after a release
 
-1. Filter by trade and save a seller. Check the pressed button and header count.
-2. Open Saved, then use Back to results. Check that the selected trade remains.
-3. Save a second seller from another trade. Reload and verify both appear in Saved.
+1. Filter by art form and save an artist. Check the pressed button and header count.
+2. Open Saved, then use Back to results. Check that the selected art form remains.
+3. Save a second artist from another art form. Reload and verify both appear in Saved.
 4. Open another tab and remove one bookmark there. Check both tabs update.
 5. Remove the remaining bookmark. Check the empty message and return to the directory.
 6. Repeat with browser storage blocked. Check the temporary storage notice

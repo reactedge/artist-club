@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#00756a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M3 18 20 4l17 14M8 16v18h24V16"/>
-<path d="m15 22 4 4 7-8" stroke="#ff782d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Artist Club</title>
+  <rect width="40" height="40" rx="10" fill="#9c554e"/>
+  <path fill="#f4f1eb" d="M20 5C11.7 5 5 11.7 5 20s6.7 15 15 15c3.4 0 5-2.8 3.3-5.7C21.7 26.5 23 24 26 24h3c3.8 0 6-2.5 6-6C35 10.8 28 5 20 5Z"/>
+  <circle cx="11" cy="21" r="2.7" fill="#59483f"/>
+  <circle cx="14" cy="13" r="2.7" fill="#9c554e"/>
+  <circle cx="22" cy="10.5" r="2.7" fill="#59483f"/>
+  <circle cx="29" cy="16" r="2.7" fill="#9c554e"/>
+  <circle cx="16.5" cy="28" r="3.3" fill="#9c554e"/>
 </svg>

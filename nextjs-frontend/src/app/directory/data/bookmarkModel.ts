@@ -1,19 +1,19 @@
 import { createBrowserStorage } from "@/lib/browserStorage";
-import { demoSellers } from "./listings";
+import { artists } from "./artists";
 
-const key = "trader-club:saved";
+const key = "artist-club:saved";
 const storage = createBrowserStorage(key, "");
 
 // Legacy entries use website URLs. Match each seller at most once.
-const sellerKeys = demoSellers.map(({ id, website }) => website ? [id, website] : [id]);
+const sellerKeys = artists.map(({ id, website }) => website ? [id, website] : [id]);
 
 function savedSellers(stored: string | null) {
   const keys = new Set(stored?.split("|"));
-  return demoSellers.filter((_, index) => sellerKeys[index].some(key => keys.has(key)));
+  return artists.filter((_, index) => sellerKeys[index].some(key => keys.has(key)));
 }
 
 function update(id: string, action: "toggle" | "remove") {
-  if (!demoSellers.some(seller => seller.id === id)) return;
+  if (!artists.some(seller => seller.id === id)) return;
   const ids = new Set(savedSellers(storage.read()).map(seller => seller.id));
   if (action === "remove" || ids.has(id)) ids.delete(id);
   else ids.add(id);

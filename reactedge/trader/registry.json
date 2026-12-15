@@ -19,5 +19,21 @@
     "ssr": {
       "strategy": "static"
     }
+  },
+  "artistfinder": {
+    "widget": "sellerfinder",
+    "active": true,
+    "contract": "artists.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "artistlisting": {
+    "widget": "sellerlisting",
+    "active": true,
+    "contract": "artists.json",
+    "ssr": {
+      "strategy": "static"
+    }
   }
 }

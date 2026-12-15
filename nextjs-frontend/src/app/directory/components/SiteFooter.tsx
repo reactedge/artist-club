@@ -4,6 +4,10 @@ export default function SiteFooter() {
   return (
     <footer className="tc-wrap">
       <span>© Artist Club · Poole, Dorset</span>
+      <span>
+        Powered by{" "}
+        <a href="https://www.reactedge.net/">ReactEdge</a>
+      </span>
       <nav aria-label="Footer">
         <Link href="/contact">Contact</Link>
         <Link href="/privacy">Privacy policy</Link>
