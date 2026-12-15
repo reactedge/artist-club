@@ -4,9 +4,9 @@ import InfoPage from "@/app/directory/components/InfoPage";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact us about a Poole business listing",
+  title: "Contact us about the Poole and Dorset artist directory",
   description:
-    "Contact Trader Club to list your business in the Poole directory, correct a phone number or ask a question about a listing.",
+    "Contact Artist Club to ask about joining the Poole and Dorset artist directory, update your profile or get help finding a local artist.",
 });
 
 export default function ContactPage() {
