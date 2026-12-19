@@ -16,15 +16,16 @@
           "name": "Hilary Buckley",
           "category": "Painting",
           "categories": [
-            "Landscape",
+            "Watercolour",
             "Pastels",
             "Acrylic",
-            "Collage",
-            "Oil Painting"
+            "Oil Painting",
+            "Collage"
           ],
           "lat": 50.725,
           "lng": -2.934,
-          "description": "Based in Lyme Regis, Hilary captures the Dorset coastline and countryside through bold colours, distinctive shapes and an Art Deco-inspired style, working across pastels, acrylics, oils and collage."
+          "website": "https://dorset-artist.uk/",
+          "description": "Hilary captures the Dorset coastline and countryside through bold colours and distinctive shapes, combining her love of Art Deco with a variety of painting techniques."
         },
         {
           "id": "artist-theo-ashby",

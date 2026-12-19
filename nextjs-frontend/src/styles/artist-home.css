@@ -225,8 +225,46 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     background: var(--tc-tint);
 }
 
-.artist-results .reactedge-sellerlisting .sellerCard .sellerCategory {
-    color: var(--artist-clay);
+.artist-results .reactedge-sellerlisting .sellerCard .sellerCategory,
+.artist-results .reactedge-sellerlisting .sellerCard a {
+    color: var(--tc-action);
+}
+
+.artist-results .reactedge-sellerlisting .sellerCard a:hover {
+    color: var(--tc-action-hover);
+}
+
+/* ReactEdge renders the artist's website on the card but omits the catalogue ID. */
+.artist-results .reactedge-sellerlisting .sellerCard:has(> a[href="https://dorset-artist.uk/"]) {
+    grid-column: 1 / -1;
+    border-color: var(--artist-clay);
+    border-top-width: 4px;
+    background: linear-gradient(115deg, white 45%, color-mix(in srgb, var(--artist-gold) 38%, white));
+
+    &::before {
+        content: "Featured artist";
+        color: var(--artist-ink);
+        background: var(--artist-gold);
+        padding: 5px 10px;
+        margin: 0 6.5rem 4px 0;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    & .sellerCategory {
+        min-height: 0;
+        padding-right: 0;
+    }
+
+    & h3 {
+        font: 500 clamp(32px, 5cqi, 52px) / 1.1 Georgia, serif;
+    }
+
+    & > p {
+        max-width: 65ch;
+    }
 }
 
 .artist-local {
