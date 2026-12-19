@@ -12,16 +12,19 @@
       "showListing": false,
       "sellers": [
         {
-          "id": "artist-nell-harrow",
-          "name": "Nell Harrow",
+          "id": "artist-hilary-buckley",
+          "name": "Hilary Buckley",
           "category": "Painting",
           "categories": [
-            "Watercolour",
-            "Gouache"
+            "Landscape",
+            "Pastels",
+            "Acrylic",
+            "Collage",
+            "Oil Painting"
           ],
-          "lat": 50.713,
-          "lng": -1.987,
-          "description": "Nell paints the fishing boats on Poole Quay in watercolour, adding touches of gouache for the glint of light on the water."
+          "lat": 50.725,
+          "lng": -2.934,
+          "description": "Based in Lyme Regis, Hilary captures the Dorset coastline and countryside through bold colours, distinctive shapes and an Art Deco-inspired style, working across pastels, acrylics, oils and collage."
         },
         {
           "id": "artist-theo-ashby",
