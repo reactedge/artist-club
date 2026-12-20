@@ -1,4 +1,4 @@
-import { Megamenu } from "@reactedge/nextjs-adapter/components";
+import MegaMenu from "@/app/reactedge/widgets/MegaMenu";
 import Link from "next/link";
 import SavedButton from "./SiteHeader/SavedButton";
 
@@ -9,7 +9,7 @@ export default function SiteHeader({ directory = false }: { directory?: boolean 
         Artist<span>Club</span>
       </Link>
       <nav aria-label="Main">
-        <Megamenu />
+        <MegaMenu />
         {directory ? <SavedButton /> : <Link className="tc-back" href="/#saved">Saved</Link>}
       </nav>
     </header>

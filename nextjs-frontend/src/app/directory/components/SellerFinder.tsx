@@ -1,18 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
-import SellerFinderTheme from "./SellerFinderTheme";
+import Finder from "@/app/reactedge/widgets/SellerFinder";
 
-// ReactEdge needs CSS text to style the widget inside its shadow root.
-const finderStyles = readFileSync(
-  join(process.cwd(), "src/styles/directory/seller-finder-theme.css"),
-  "utf8",
-);
+const finderStyles = readFileSync(join(process.cwd(), "src/styles/directory/seller-finder-theme.css"), "utf8");
 
-export default function SellerFinder({ instance }: { instance: "sellerfinder" | "artistfinder" }) {
+export default function SellerFinder() {
   return (
-    <SellerFinderTheme styles={finderStyles}>
-      <ReactEdgeWidget widgetInstance={instance} />
-    </SellerFinderTheme>
+    <div className="tc-map">
+      <Finder styles={finderStyles} />
+    </div>
   );
 }

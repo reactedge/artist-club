@@ -48,7 +48,7 @@
     height: 52px;
   }
 
-  .tc-home .reactedge-megamenu > .megamenu {
+  .tc-home .reactedge-megamenu > .ssr-content {
     display: none;
   }
 
@@ -100,5 +100,47 @@
 @media (max-width: 390px) {
   .tc-home > header > nav {
     gap: 9px;
+  }
+}
+
+/* The package's drawer and toggle need JavaScript. Keep the preview links reachable. */
+@media (scripting: none) {
+  .tc-home .reactedge-megamenu .menu-toggle {
+    display: none;
+  }
+
+  .tc-home .reactedge-megamenu .megamenu-item:is(:hover, :focus-within) > .megamenu-dropdown {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) and (scripting: none) {
+  .tc-home > header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+
+  .tc-home > header > nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tc-home .reactedge-megamenu .megamenu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .tc-home .reactedge-megamenu .menu-simple-list {
+    position: static;
+  }
+
+  .tc-home .reactedge-megamenu .megamenu-dropdown {
+    position: absolute;
+    left: 0;
+    width: 90vw;
+    padding: 12px;
   }
 }

@@ -4,7 +4,7 @@ import "@/styles/components/brand-card.css";
 export default function IntroMap() {
   return (
     <figure className="artist-hero__map brand-card" id="artist-map">
-      <SellerFinder instance="artistfinder" />
+      <SellerFinder />
       <figcaption className="brand-card__caption">
         <span>POOLE + THE DORSET COAST</span>
         <strong>

@@ -35,13 +35,8 @@ jobs:
     uses: ./.github/workflows/deploy-contact-api.yml
     secrets: inherit
 
-  sync-reactedge:
-    needs: typecheck
-    uses: ./.github/workflows/deploy-reactedge.yml
-    secrets: inherit
-
   release:
-    needs: [sync-reactedge, deploy-contact-api]
+    needs: deploy-contact-api
     runs-on: ubuntu-latest
     environment: reactedge
 
