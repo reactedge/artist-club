@@ -5,14 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test:widgets": "node test/widget-ssr.test.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.2",
+    "@reactedge/categoryfaq": "1.0.0",
+    "@reactedge/contactus": "1.0.0",
     "@reactedge/cookie-consent": "^1.2.0",
-    "@reactedge/nextjs-adapter": "0.6.0",
+    "@reactedge/megamenu": "2.0.0",
+    "@reactedge/sellerfinder": "1.0.1",
+    "@reactedge/sellerlisting": "1.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.85.0",

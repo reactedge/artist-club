@@ -1,6 +1,6 @@
 ---
 name: jsx-content
-description: Build or refactor Artist Club page content in nextjs-frontend/src/app, including JSX sections, component extraction and semantic HTML. Use reactedge-integration for ReactEdge widgets.
+description: Build or refactor Artist Club page content in nextjs-frontend/src/app, including JSX sections, component extraction and semantic HTML. Use reactedge for ReactEdge widgets.
 ---
 
 # Artist Club JSX

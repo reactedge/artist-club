@@ -1,4 +1,4 @@
-import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
+import SellerListing from "@/app/reactedge/widgets/SellerListing";
 import DirectoryResults from "@/app/directory/components/DirectoryResults";
 
 export default function ArtistListing() {
@@ -14,7 +14,7 @@ export default function ArtistListing() {
         <p>Ten ways in. A thousand ways to make them your own.</p>
       </header>
       <DirectoryResults>
-        <ReactEdgeWidget widgetInstance="artistlisting" />
+        <SellerListing />
       </DirectoryResults>
     </section>
   );

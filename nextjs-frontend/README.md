@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Contact form submissions
 
-The Contact us and Teach with us widgets submit JSON to `POST /api/send/message`.
+The Contact us widget submits JSON to `POST /api/send/message`.
 Set `CONTACT_MESSAGE_SERVICE_URL` in the Next.js server environment to the full
 URL of the [Contact API submission endpoint](../contact-api/README.md), for example
 `http://localhost:8001/send/message` when running both services locally. The
@@ -49,3 +49,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## ReactEdge widgets
+
+The frontend imports the published packages and their styles directly.
+Edit site data in `src/app/reactedge/contracts/`. Keep FAQ filenames aligned
+with the Help menu IDs. The finder, listing and bookmarks share the artists
+in `sellerfinder.json`.
+
+Set `NEXT_PUBLIC_GOOGLE_API_KEY` for the interactive map and
+`NEXT_PUBLIC_CLOUDFLARE_KEY` for contact verification before building.
+Without a map key the finder shows the server-rendered artist directory.
+
+Run `pnpm run build` followed by `pnpm run test:widgets` to check the
+generated HTML. Append `?reactedge_mount=0` to inspect the package previews.

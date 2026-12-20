@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CookieConsent } from "@reactedge/cookie-consent";
-import { ReactEdgeProvider } from "@reactedge/nextjs-adapter/integrations";
 import "@/styles/globals.css";
+import "@reactedge/megamenu/styles.css";
+import "@reactedge/categoryfaq/styles.css";
+import "@reactedge/contactus/styles.css";
+import "@reactedge/sellerlisting/styles.css";
 import "@/styles/components/CookieConsent.css";
 import { siteName } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-config";
@@ -31,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <div className="flex-1">
-          <ReactEdgeProvider>{children}</ReactEdgeProvider>
+          {children}
         </div>
         <CookieConsent
           gtmId={process.env.NEXT_PUBLIC_GTM_ID}

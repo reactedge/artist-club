@@ -169,12 +169,24 @@ importers:
       '@next/third-parties':
         specifier: ^16.5.2
         version: 16.5.2(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      '@reactedge/categoryfaq':
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@reactedge/contactus':
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/cookie-consent':
         specifier: ^1.2.0
         version: 1.2.0(@next/third-parties@16.5.2(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)
-      '@reactedge/nextjs-adapter':
-        specifier: 0.6.0
-        version: 0.6.0(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      '@reactedge/megamenu':
+        specifier: 2.0.0
+        version: 2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@reactedge/sellerfinder':
+        specifier: 1.0.1
+        version: 1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@reactedge/sellerlisting':
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1411,17 +1423,41 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
+  '@reactedge/categoryfaq@1.0.0':
+    resolution: {integrity: sha512-MR8lw7Zci3AyhFEa3y9nzc2/XjUa72AO5SCArAQ4SLCGpCQA0ItzGGZecIWUfXTtgQhCQmqcQalX6w5V3E3bdw==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@reactedge/contactus@1.0.0':
+    resolution: {integrity: sha512-lyONjfxlXVKtH3DiaHdtE4GNV3dhSxtrPHz2ge6xqzF+e4EDlyzlmpJUvm8o/kL3dVYBf7H4vWVqESEYa/5I1g==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
   '@reactedge/cookie-consent@1.2.0':
     resolution: {integrity: sha512-SGpgspa8hWXT35uwaP/jf1caxWo9BLoVNxhcPbB3bSgw2MOpC1nlsdrp7e2qfgn667MI8Cag1Emwq9fm4Xpxeg==}
     peerDependencies:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
 
-  '@reactedge/nextjs-adapter@0.6.0':
-    resolution: {integrity: sha512-kX58NOrpqPqGwW6FwV5wza2hJZjxFanFr4P94RxQWf/MQMeMRpyJBm7tn76I1lCkO8Tm5jxFLTaYuMbY8LQBZg==}
+  '@reactedge/megamenu@2.0.0':
+    resolution: {integrity: sha512-6KBPaN6vFq1l38EuuLkakmjW9ugOQySNq0C2bx7p/QpG/QM85UiH3QxFxQ9AxtRU22wucu77LwLLUq0aLEkAog==}
     peerDependencies:
-      next: '>=16'
-      react: '>=19'
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@reactedge/sellerfinder@1.0.1':
+    resolution: {integrity: sha512-1bNbNS8nDT6DKJRNQhJdSmqlf3qdvE8QibJbqg/wvs+6wc3LV5o2MSdFSf6X+6xneJrDtTzwhZWrMSgNtW2qLg==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@reactedge/sellerlisting@1.0.0':
+    resolution: {integrity: sha512-ru3o8bvFeQfPlYtaXnjmt2/nLqWqMULrvVaqI5QopkkZ7Gg60pA7xA283AzrtTcsiccjv16YxwRKFtjKjR0tzA==}
+    peerDependencies:
+      react: ^19.2.0
+      react-dom: ^19.2.0
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
@@ -4831,15 +4867,35 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
+  '@reactedge/categoryfaq@1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
+  '@reactedge/contactus@1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
   '@reactedge/cookie-consent@1.2.0(@next/third-parties@16.5.2(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@next/third-parties': 16.5.2(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       react: 19.3.0
 
-  '@reactedge/nextjs-adapter@0.6.0(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+  '@reactedge/megamenu@2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      next: 16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
+  '@reactedge/sellerfinder@1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
+  '@reactedge/sellerlisting@1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
 
   '@rtsao/scc@1.1.0': {}
 
