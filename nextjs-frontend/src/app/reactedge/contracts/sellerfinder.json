@@ -146,6 +146,21 @@
         "lat": 50.748,
         "lng": -1.953,
         "description": "Jude layers old bus tickets and maps into collages, then builds small assemblages from discarded objects found around Canford Heath."
+      },
+      {
+        "id": "artist-john-ream",
+        "name": "John Ream – DReam Creations",
+        "category": "Woodwork",
+        "categories": [
+          "Woodworking",
+          "Handmade Gifts",
+          "Sustainable Crafts",
+          "Bespoke Creations"
+        ],
+        "lat": 50.715,
+        "lng": -1.987,
+        "description": "John creates bespoke, handcrafted pieces from wood and other natural materials. With sustainability at the heart of his work, he gives recycled materials a new life wherever possible. Personal commissions are welcome.",
+        "website": "https://www.facebook.com/dreamcreationshandmade"
       }
     ],
     "defaultCenter": {
