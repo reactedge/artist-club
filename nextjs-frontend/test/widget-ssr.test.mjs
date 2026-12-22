@@ -21,13 +21,15 @@ function escapeText(text) {
 
 const menu = contract("megamenu/data");
 
-test("homepage includes menu links and the full artist catalogue before hydration", () => {
-  const html = page("index");
+test("homepage includes menu links and the full artist catalogue before hydration", async () => {
+  const response = await fetch(process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000");
+  assert.equal(response.status, 200);
+  const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const nav = html.match(/<nav aria-label="Main">.*?<\/header>/s)?.[0];
   for (const item of menu.flatMap(item => [item, ...item.children])) {
     assert.ok(nav?.includes('href="' + item.url + '"'), item.url);
   }
-  const { sellers } = contract("sellerfinder").data;
+  const sellers = JSON.parse(read("runtime-data/member.json"));
   assert.equal(new Set(sellers.map(seller => seller.id)).size, sellers.length);
   for (const { id, name } of sellers) {
     assert.match(id, /^[^|]+$/);

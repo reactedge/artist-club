@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { readMembers } from "./directory/data/readMembers";
 import { pageMetadata } from "@/lib/page-metadata";
 import DirectoryProvider from "@/app/directory/context/DirectoryProvider";
 import SiteHeader from "@/app/directory/components/SiteHeader";
@@ -15,10 +17,12 @@ export const metadata = pageMetadata({
     "Discover the artists, makers and creative practices of Poole and Dorset, from painting and sculpture to ceramics, photography and more.",
 });
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const members = await readMembers();
   return (
     <div className="tc-home artist-home" id="top">
-      <DirectoryProvider>
+      <DirectoryProvider members={members}>
         <SiteHeader directory />
         <main className="artist-page">
           <Intro />

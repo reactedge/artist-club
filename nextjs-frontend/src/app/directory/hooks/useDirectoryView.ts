@@ -1,4 +1,4 @@
-import { artists } from "../data/artists";
+import type { Member } from "../data/readMembers";
 import { useEffect, useSyncExternalStore } from "react";
 import { connectSellerResults } from "../integrations/directoryEvents";
 
@@ -19,12 +19,12 @@ function showSaved(only: boolean) {
   results?.scrollIntoView();
 }
 
-export function useDirectoryView() {
+export function useDirectoryView(members: Member[]) {
   const savedOnly = useSyncExternalStore(subscribeToView, isSavedView, () => false);
 
-  useEffect(() => connectSellerResults(artists, () => {
+  useEffect(() => connectSellerResults(members, () => {
     if (isSavedView()) window.location.hash = "artists";
-  }), []);
+  }), [members]);
 
   return { savedOnly, showSaved };
 }

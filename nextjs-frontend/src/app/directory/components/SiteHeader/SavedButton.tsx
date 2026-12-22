@@ -2,10 +2,9 @@
 
 import { Bookmark } from "lucide-react";
 import { useDirectory } from "../../context/DirectoryProvider";
-import { bookmarkModel } from "../../data/bookmarkModel";
 
 export default function SavedButton() {
-  const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
+  const { bookmarkModel, saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
 
   return (
     <button

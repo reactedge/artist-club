@@ -28,6 +28,7 @@ jobs:
         with:
           package_json_file: nextjs-frontend/package.json
       - run: pnpm install --frozen-lockfile
+      - run: node --experimental-strip-types --test test/members.test.mjs
       - run: pnpm run typecheck
 
   deploy-contact-api:
@@ -73,6 +74,7 @@ jobs:
             --exclude ".github" \
             --exclude ".env*" \
             --exclude "node_modules" \
+            --exclude "/runtime-data/" \
             --exclude ".next" \
             nextjs-frontend/ \
             "$SSH_USER@$SSH_HOST:/var/www/art-club/nextjs-frontend/"
@@ -83,6 +85,13 @@ jobs:
             set -eu
             cd /var/www/art-club/nextjs-frontend
 
+            mkdir -p runtime-data
+            source_file=/var/www/directory-data/artmosaic/member.json
+            test -r "$source_file"
+            if [ "$(readlink runtime-data/member.json || true)" != "$source_file" ]; then
+              ln -sfnT "$source_file" runtime-data/member.json
+            fi
+            node --experimental-strip-types --input-type=module -e 'import { readMembers } from "./src/app/directory/data/readMembers.ts"; await readMembers()'
             pnpm install --frozen-lockfile
             pnpm run build
             pm2 startOrRestart ecosystem.config.cjs --only art-club-frontend --update-env
