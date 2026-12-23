@@ -2,167 +2,6 @@
   "data": {
     "mapTheme": "artist",
     "showListing": false,
-    "sellers": [
-      {
-        "id": "artist-hilary-buckley",
-        "name": "Hilary Buckley",
-        "category": "Painting",
-        "categories": [
-          "Watercolour",
-          "Pastels",
-          "Acrylic",
-          "Oil Painting",
-          "Collage"
-        ],
-        "lat": 50.725,
-        "lng": -2.934,
-        "website": "https://dorset-artist.uk/",
-        "description": "Hilary captures the Dorset coastline and countryside through bold colours and distinctive shapes, combining her love of Art Deco with a variety of painting techniques."
-      },
-      {
-        "id": "artist-theo-ashby",
-        "name": "Theo Ashby",
-        "category": "Ceramics",
-        "categories": [
-          "Pottery",
-          "Porcelain",
-          "Stoneware"
-        ],
-        "lat": 50.724,
-        "lng": -1.948,
-        "description": "Theo throws stoneware jugs and porcelain bowls, mixing glazes to match the blues and greens of Parkstone Bay."
-      },
-      {
-        "id": "artist-iris-vale",
-        "name": "Iris Vale",
-        "category": "Printmaking",
-        "categories": [
-          "Engraving",
-          "Lithography",
-          "Linocut"
-        ],
-        "lat": 50.738,
-        "lng": -2.015,
-        "description": "Iris makes linocuts, engravings and lithographs from sketches of wading birds on the Holes Bay mudflats."
-      },
-      {
-        "id": "artist-rowan-bell",
-        "name": "Rowan Bell",
-        "category": "Sculpture",
-        "categories": [
-          "Bronze",
-          "Wood",
-          "Stone",
-          "Metal"
-        ],
-        "lat": 50.752,
-        "lng": -1.99,
-        "description": "Rowan carves fallen wood and stone in Broadstone, pairing them with metalwork and small bronze casts of seed pods."
-      },
-      {
-        "id": "artist-mara-fen",
-        "name": "Mara Fen",
-        "category": "Textile art",
-        "categories": [
-          "Embroidery",
-          "Weaving",
-          "Tapestry"
-        ],
-        "lat": 50.72,
-        "lng": -1.88,
-        "description": "Mara weaves tapestries inspired by Westbourne gardens and picks out individual petals in embroidery."
-      },
-      {
-        "id": "artist-kit-linden",
-        "name": "Kit Linden",
-        "category": "Photography",
-        "categories": [
-          "Landscape",
-          "Portrait",
-          "Wildlife"
-        ],
-        "lat": 50.69,
-        "lng": -1.941,
-        "description": "Kit photographs the shifting shoreline and wildlife at Sandbanks, alongside portraits of the winter swimmers."
-      },
-      {
-        "id": "artist-ada-moss",
-        "name": "Ada Moss",
-        "category": "Painting",
-        "categories": [
-          "Oil",
-          "Acrylic"
-        ],
-        "lat": 50.735,
-        "lng": -1.902,
-        "description": "Ada sketches Branksome musicians in acrylic during rehearsals, then develops the studies into oil portraits."
-      },
-      {
-        "id": "artist-elsie-reed",
-        "name": "Elsie Reed",
-        "category": "Drawing",
-        "categories": [
-          "Pencil",
-          "Charcoal",
-          "Pastel",
-          "Ink"
-        ],
-        "lat": 50.727,
-        "lng": -1.974,
-        "description": "Elsie draws the old trees in Poole Park in pencil and charcoal, using ink and pastel to pick out the birds in their branches."
-      },
-      {
-        "id": "artist-finn-mercer",
-        "name": "Finn Mercer",
-        "category": "Digital art",
-        "categories": [
-          "Illustration",
-          "Digital painting"
-        ],
-        "lat": 50.731,
-        "lng": -1.921,
-        "description": "Finn turns sketches of the shops and cafés on Ashley Road into digital paintings and illustrated neighbourhood maps."
-      },
-      {
-        "id": "artist-clara-wren",
-        "name": "Clara Wren",
-        "category": "Glass art",
-        "categories": [
-          "Stained glass",
-          "Fused glass"
-        ],
-        "lat": 50.707,
-        "lng": -2.018,
-        "description": "Clara makes stained glass windows and fused glass panels that catch the changing colours of the sky over Hamworthy."
-      },
-      {
-        "id": "artist-jude-ellis",
-        "name": "Jude Ellis",
-        "category": "Mixed media",
-        "categories": [
-          "Collage",
-          "Assemblage"
-        ],
-        "lat": 50.748,
-        "lng": -1.953,
-        "description": "Jude layers old bus tickets and maps into collages, then builds small assemblages from discarded objects found around Canford Heath."
-      },
-      {
-        "id": "artist-john-ream",
-        "name": "John Ream – DReam Creations",
-        "category": "Woodwork",
-        "categories": [
-          "Woodworking",
-          "Handmade Gifts",
-          "Sustainable Crafts",
-          "Bespoke Creations"
-        ],
-        "lat": 50.715,
-        "lng": -1.987,
-        "description": "John creates bespoke, handcrafted pieces from wood and other natural materials. With sustainability at the heart of his work, he gives recycled materials a new life wherever possible. Personal commissions are welcome.",
-        "website": "https://www.facebook.com/dreamcreationshandmade"
-      }
-    ],
     "defaultCenter": {
       "lat": 50.722,
       "lng": -1.947
@@ -178,11 +17,14 @@
     "Sellers Found": "Artists found",
     "Business speciality": "Art form or medium",
     "All specialities": "All art forms",
-    "Filter results by speciality": "Filter artists by art form or medium"
+    "Filter results by speciality": "Filter artists by art form or medium",
+    "The seller directory could not be loaded.": "The artist directory could not be loaded.",
+    "No sellers are available.": "No artists are available."
   },
   "integration": {
     "requires": [
-      "googleMaps"
+      "googleMaps",
+      "directoryApi"
     ]
   }
 }

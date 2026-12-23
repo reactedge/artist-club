@@ -182,8 +182,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerfinder':
-        specifier: 1.0.1
-        version: 1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: file:vendor/reactedge-sellerfinder-2.0.0.tgz
+        version: file:vendor/reactedge-sellerfinder-2.0.0.tgz(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerlisting':
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -214,6 +214,9 @@ importers:
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@tailwindcss/turbopack':
         specifier: 4.3.3
@@ -233,6 +236,9 @@ importers:
       eslint-config-next:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+      prettier:
+        specifier: 3.6.2
+        version: 3.6.2
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -1447,8 +1453,9 @@ packages:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/sellerfinder@1.0.1':
-    resolution: {integrity: sha512-1bNbNS8nDT6DKJRNQhJdSmqlf3qdvE8QibJbqg/wvs+6wc3LV5o2MSdFSf6X+6xneJrDtTzwhZWrMSgNtW2qLg==}
+  '@reactedge/sellerfinder@file:vendor/reactedge-sellerfinder-2.0.0.tgz':
+    resolution: {integrity: sha512-uOgihZqKzZ0kDZA81p/N8tmEpBxWJPD0+5qplvMcRdx9Ulud9M8VSgROOOJREQJ2BB1Zj59hZyRnKryzN/uNEw==, tarball: file:vendor/reactedge-sellerfinder-2.0.0.tgz}
+    version: 2.0.0
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -3119,6 +3126,11 @@ packages:
   prelude-ls@1.2.1:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
+
+  prettier@3.6.2:
+    resolution: {integrity: sha512-I7AIg5boAr5R0FFtJ6rCfD+LFsWHp81dolrFD8S79U9tb8Az2nGrJncnMSnys+bpQJfRUzqs9hnA81OAA3hCuQ==}
+    engines: {node: '>=14'}
+    hasBin: true
 
   pretty-ms@9.3.1:
     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
@@ -4887,7 +4899,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  '@reactedge/sellerfinder@1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@reactedge/sellerfinder@file:vendor/reactedge-sellerfinder-2.0.0.tgz(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -6631,6 +6643,8 @@ snapshots:
   powershell-utils@0.2.1: {}
 
   prelude-ls@1.2.1: {}
+
+  prettier@3.6.2: {}
 
   pretty-ms@9.3.1:
     dependencies:

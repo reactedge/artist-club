@@ -21,6 +21,11 @@
 }
 
 @media (min-width: 769px) {
+  /* The server preview includes the mobile toggle above the desktop links. */
+  .tc-home .reactedge-megamenu > .menu-toggle {
+    display: none;
+  }
+
   .tc-home .reactedge-megamenu .megamenu-dropdown {
     left: auto;
     right: 0;

@@ -3,19 +3,22 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useBookmarks } from "../hooks/useBookmarks";
 import { useDirectoryView } from "../hooks/useDirectoryView";
+import type { Artist } from "../data/artists";
 
-function useDirectoryState() {
-  const bookmarks = useBookmarks();
-  const view = useDirectoryView();
-  return { ...bookmarks, ...view };
+const empty: Artist[] = [];
+
+function useDirectoryState(artists: Artist[] | null) {
+  const bookmarks = useBookmarks(artists);
+  const view = useDirectoryView(artists ?? empty);
+  return { artists, ...bookmarks, ...view };
 }
 
 const DirectoryContext = createContext<ReturnType<typeof useDirectoryState> | null>(
   null,
 );
 
-export default function DirectoryProvider({ children }: { children: ReactNode }) {
-  const state = useDirectoryState();
+export default function DirectoryProvider({ artists, children }: { artists: Artist[] | null; children: ReactNode }) {
+  const state = useDirectoryState(artists);
   return (
     <DirectoryContext.Provider value={state}>
       {children}

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import next from "next";
 
 function read(path) {
   return readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -21,13 +24,47 @@ function escapeText(text) {
 
 const menu = contract("megamenu/data");
 
-test("homepage includes menu links and the full artist catalogue before hydration", () => {
-  const html = page("index");
+async function listen(server) {
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  return "http://127.0.0.1:" + server.address().port;
+}
+
+test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t => {
+  const sellers = [
+    { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2 },
+    { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1 },
+  ];
+  let rows = [sellers[0], sellers[0]];
+  const api = createServer((request, response) => {
+    assert.equal(request.url, "/members?directory=artmosaic");
+    response.end(JSON.stringify(rows));
+  });
+  process.env.MEMBER_API_ORIGIN = await listen(api);
+  t.after(() => api.close());
+  const app = next({ dev: false });
+  await app.prepare();
+  const server = createServer(app.getRequestHandler());
+  const origin = await listen(server);
+  t.after(async () => {
+    server.close();
+    await app.close();
+  });
+
+  assert.equal((await fetch(origin + "/api/members")).status, 503);
+  const unavailable = await fetch(origin);
+  assert.match(await unavailable.text(), /Artist directory unavailable/);
+  rows = sellers;
+  const members = await fetch(origin + "/api/members?directory=tradehome");
+  assert.deepEqual((await members.json()).map(row => row.id), sellers.map(row => row.id));
+  const response = await fetch(origin);
+  const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.equal(response.status, 200);
   const nav = html.match(/<nav aria-label="Main">.*?<\/header>/s)?.[0];
   for (const item of menu.flatMap(item => [item, ...item.children])) {
     assert.ok(nav?.includes('href="' + item.url + '"'), item.url);
   }
-  const { sellers } = contract("sellerfinder").data;
+  assert.equal(contract("sellerfinder").data.sellers, undefined);
   assert.equal(new Set(sellers.map(seller => seller.id)).size, sellers.length);
   for (const { id, name } of sellers) {
     assert.match(id, /^[^|]+$/);
