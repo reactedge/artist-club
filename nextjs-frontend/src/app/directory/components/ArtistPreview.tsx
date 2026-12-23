@@ -6,7 +6,7 @@ export default function ArtistPreview({ artists }: { artists: Artist[] }) {
     <div className="artist-results__widget">
       <section className="reactedge-sellerlisting" aria-label="Local artists">
         <ul className="sellerGrid">
-          {artists.map(artist => (
+          {artists.map((artist) => (
             <li className="sellerCard" key={artist.id}>
               <span className="sellerCategory">{artist.category}</span>
               <h3>{artist.name}</h3>

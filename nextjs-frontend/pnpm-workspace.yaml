@@ -2,7 +2,7 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@reactedge/categoryfaq@1.0.0'
-  - '@reactedge/megamenu@2.0.0'
-  - '@reactedge/contactus@1.0.0'
-  - '@reactedge/sellerlisting@1.0.0'
+  - "@reactedge/categoryfaq@1.0.0"
+  - "@reactedge/megamenu@2.0.0"
+  - "@reactedge/contactus@1.0.0"
+  - "@reactedge/sellerlisting@1.0.0"

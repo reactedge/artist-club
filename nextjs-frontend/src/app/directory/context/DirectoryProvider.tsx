@@ -13,17 +13,17 @@ function useDirectoryState(artists: Artist[] | null) {
   return { artists, ...bookmarks, ...view };
 }
 
-const DirectoryContext = createContext<ReturnType<typeof useDirectoryState> | null>(
-  null,
-);
+const DirectoryContext = createContext<ReturnType<typeof useDirectoryState> | null>(null);
 
-export default function DirectoryProvider({ artists, children }: { artists: Artist[] | null; children: ReactNode }) {
+export default function DirectoryProvider({
+  artists,
+  children,
+}: {
+  artists: Artist[] | null;
+  children: ReactNode;
+}) {
   const state = useDirectoryState(artists);
-  return (
-    <DirectoryContext.Provider value={state}>
-      {children}
-    </DirectoryContext.Provider>
-  );
+  return <DirectoryContext.Provider value={state}>{children}</DirectoryContext.Provider>;
 }
 
 export function useDirectory() {

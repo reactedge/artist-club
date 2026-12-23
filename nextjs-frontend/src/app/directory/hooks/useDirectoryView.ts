@@ -22,9 +22,13 @@ function showSaved(only: boolean) {
 export function useDirectoryView(artists: Artist[]) {
   const savedOnly = useSyncExternalStore(subscribeToView, isSavedView, () => false);
 
-  useEffect(() => connectSellerResults(artists, () => {
-    if (isSavedView()) window.location.hash = "artists";
-  }), [artists]);
+  useEffect(
+    () =>
+      connectSellerResults(artists, () => {
+        if (isSavedView()) window.location.hash = "artists";
+      }),
+    [artists],
+  );
 
   return { savedOnly, showSaved };
 }

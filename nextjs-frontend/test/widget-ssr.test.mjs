@@ -14,12 +14,19 @@ function contract(name) {
 }
 
 function page(name) {
-  return read(".next/server/app/" + name + ".html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  return read(".next/server/app/" + name + ".html").replace(
+    /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+    "",
+  );
 }
 
 function escapeText(text) {
-  return text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("'", "&#x27;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 const menu = contract("megamenu/data");
@@ -30,7 +37,7 @@ async function listen(server) {
   return "http://127.0.0.1:" + server.address().port;
 }
 
-test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t => {
+test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async (t) => {
   const sellers = [
     { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2 },
     { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1 },
@@ -56,16 +63,19 @@ test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t
   assert.match(await unavailable.text(), /Artist directory unavailable/);
   rows = sellers;
   const members = await fetch(origin + "/api/members?directory=tradehome");
-  assert.deepEqual((await members.json()).map(row => row.id), sellers.map(row => row.id));
+  assert.deepEqual(
+    (await members.json()).map((row) => row.id),
+    sellers.map((row) => row.id),
+  );
   const response = await fetch(origin);
   const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   assert.equal(response.status, 200);
   const nav = html.match(/<nav aria-label="Main">.*?<\/header>/s)?.[0];
-  for (const item of menu.flatMap(item => [item, ...item.children])) {
+  for (const item of menu.flatMap((item) => [item, ...item.children])) {
     assert.ok(nav?.includes('href="' + item.url + '"'), item.url);
   }
   assert.equal(contract("sellerfinder").data.sellers, undefined);
-  assert.equal(new Set(sellers.map(seller => seller.id)).size, sellers.length);
+  assert.equal(new Set(sellers.map((seller) => seller.id)).size, sellers.length);
   for (const { id, name } of sellers) {
     assert.match(id, /^[^|]+$/);
     assert.ok(html.includes(escapeText(name)), name);
@@ -81,7 +91,7 @@ test("contact form renders once with all configured fields", () => {
   }
 });
 
-for (const { id, url } of menu.find(item => item.id === "help").children) {
+for (const { id, url } of menu.find((item) => item.id === "help").children) {
   test(url + " includes its FAQ answers without JavaScript", () => {
     const html = page(url.slice(1));
     const questions = contract("categoryfaq/" + id);

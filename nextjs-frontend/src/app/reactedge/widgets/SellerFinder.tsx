@@ -8,7 +8,9 @@ import WidgetHost from "../WidgetHost";
 export default function SellerFinder({ styles }: { styles: string }) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
   if (!apiKey) return <a href="#artists">Browse local artists</a>;
-  const runtime = { integrations: { googleMaps: { apiKey }, directoryApi: { url: "/api/members" } } };
+  const runtime = {
+    integrations: { googleMaps: { apiKey }, directoryApi: { url: "/api/members" } },
+  };
 
   function mount(container: HTMLDivElement) {
     Widget({ container, contract, runtime });

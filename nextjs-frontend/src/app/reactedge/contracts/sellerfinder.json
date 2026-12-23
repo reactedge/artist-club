@@ -22,9 +22,6 @@
     "No sellers are available.": "No artists are available."
   },
   "integration": {
-    "requires": [
-      "googleMaps",
-      "directoryApi"
-    ]
+    "requires": ["googleMaps", "directoryApi"]
   }
 }
