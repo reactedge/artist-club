@@ -16,6 +16,7 @@ Use [seller-data-integrity](.agents/skills/seller-data-integrity/SKILL.md) when 
 
 ## Other project skills
 
+- Use [formating](.agents/skills/formating/SKILL.md) to preserve indentation when editing existing files.
 - Use [design](.agents/skills/design/SKILL.md) for layouts and reusable visual components.
 - Use [seo](.agents/skills/seo/SKILL.md) for metadata, navigation and accessibility.
 - Use [gdpr](.agents/skills/GDPR/SKILL.md) for cookie consent and privacy settings.
