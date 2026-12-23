@@ -8,7 +8,7 @@ import type { Artist } from "../data/artists";
 const empty: Artist[] = [];
 
 function useDirectoryState(artists: Artist[] | null) {
-  const bookmarks = useBookmarks(artists ?? empty);
+  const bookmarks = useBookmarks(artists);
   const view = useDirectoryView(artists ?? empty);
   return { artists, ...bookmarks, ...view };
 }
