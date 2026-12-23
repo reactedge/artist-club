@@ -71,10 +71,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## ReactEdge widgets
 
-SellerFinder 2.0.0 is a local ReactEdge package from widget-sellerfinder
-commit `5c5e6a6` (feat/seller-directory-api). The version was bumped in staging
-for the breaking preview and runtime contract change. Keep the tarball in
-`vendor/` until this version is available from npm.
+SellerFinder 2.0.0 is installed from npm and receives the homepage
+artist list through `DirectoryProvider`.
+
 Edit site data in `src/app/reactedge/contracts/`. Keep FAQ filenames aligned
 with the Help menu IDs. The finder, listing and bookmarks use the
 Art Mosaic directory. Set `MEMBER_API_ORIGIN` on the Next.js server to the

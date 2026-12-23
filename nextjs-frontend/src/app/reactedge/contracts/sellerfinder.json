@@ -17,14 +17,7 @@
     "Sellers Found": "Artists found",
     "Business speciality": "Art form or medium",
     "All specialities": "All art forms",
-    "Filter results by speciality": "Filter artists by art form or medium",
-    "The seller directory could not be loaded.": "The artist directory could not be loaded.",
-    "No sellers are available.": "No artists are available."
+    "Filter results by speciality": "Filter artists by art form or medium"
   },
-  "integration": {
-    "requires": [
-      "googleMaps",
-      "directoryApi"
-    ]
-  }
+  "integration": { "requires": ["googleMaps"] }
 }
