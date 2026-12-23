@@ -5,5 +5,4 @@ minimumReleaseAgeExclude:
   - '@reactedge/categoryfaq@1.0.0'
   - '@reactedge/megamenu@2.0.0'
   - '@reactedge/contactus@1.0.0'
-  - '@reactedge/sellerfinder@1.0.1'
   - '@reactedge/sellerlisting@1.0.0'

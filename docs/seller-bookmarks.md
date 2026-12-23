@@ -1,6 +1,6 @@
 # Seller bookmarks
 
-Artist Club stores artist IDs under `artist-club:saved` in local storage, separately from `trader-club:saved`. The homepage uses the full catalogue in `nextjs-frontend/src/app/reactedge/contracts/sellerfinder.json`.
+Artist Club stores artist IDs under `artist-club:saved` in local storage, separately from `trader-club:saved`. The homepage uses the full catalogue from the Art Mosaic members API.
 Keep IDs stable and unique across catalogue updates. IDs must not contain
 `|`, which separates entries. The directory also reads older website URL
 entries and converts them on the next change.
@@ -17,7 +17,7 @@ supports the following window events.
 | `reactedge:bookmark-seller` | Widget when a visitor toggles Save | `{ sellerId: string }` |
 
 An empty array enables the controls when there are no bookmarks. The provider
-looks up IDs in the full SellerFinder catalogue so names and websites stay
+looks up IDs in the full API catalogue so names and websites stay
 current and filtering never hides an artist from Saved. Unknown IDs are ignored.
 
 Opening `/#saved` reads this browser’s bookmarks. The link contains no seller

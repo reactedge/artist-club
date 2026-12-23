@@ -2,10 +2,9 @@
 
 import { Bookmark } from "lucide-react";
 import { useDirectory } from "../../context/DirectoryProvider";
-import { bookmarkModel } from "../../data/bookmarkModel";
 
 export default function SavedButton() {
-  const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
+  const { saved, initialCountScript, bookmarksReady, savedOnly, showSaved } = useDirectory();
 
   return (
     <button
@@ -19,7 +18,7 @@ export default function SavedButton() {
       <span className="tc-saved-count" suppressHydrationWarning>
         {bookmarksReady && saved.length > 0 ? saved.length : ""}
       </span>
-      {!bookmarksReady && <script dangerouslySetInnerHTML={{ __html: bookmarkModel.initialCountScript }} />}
+      {!bookmarksReady && <script dangerouslySetInnerHTML={{ __html: initialCountScript }} />}
     </button>
   );
 }

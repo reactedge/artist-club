@@ -52,14 +52,21 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## ReactEdge widgets
 
-The frontend imports the published packages and their styles directly.
+SellerFinder 2.0.0 is a local ReactEdge package from widget-sellerfinder
+commit `5c5e6a6` (feat/seller-directory-api). The version was bumped in staging
+for the breaking preview and runtime contract change. Keep the tarball in
+`vendor/` until this version is available from npm.
 Edit site data in `src/app/reactedge/contracts/`. Keep FAQ filenames aligned
-with the Help menu IDs. The finder, listing and bookmarks share the artists
-in `sellerfinder.json`.
+with the Help menu IDs. The finder, listing and bookmarks use the
+Art Mosaic directory. Set `MEMBER_API_ORIGIN` on the Next.js server to the
+shared service origin (default `http://127.0.0.1:8100`). The homepage and
+same-origin GET `/api/members` read `/members?directory=artmosaic`. No client
+parameters are forwarded. Validated snapshots last one hour per process,
+plus up to five minutes of service caching. A failed refresh allows retry.
 
 Set `NEXT_PUBLIC_GOOGLE_API_KEY` for the interactive map and
 `NEXT_PUBLIC_CLOUDFLARE_KEY` for contact verification before building.
-Without a map key the finder shows the server-rendered artist directory.
+Without a map key the finder links to the artist listing.
 
 Run `pnpm run build` followed by `pnpm run test:widgets` to check the
-generated HTML. Append `?reactedge_mount=0` to inspect the package previews.
+generated HTML against a local test service. Append `?reactedge_mount=0` to inspect the package previews.
