@@ -22,8 +22,8 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Formatting
 
-Install the recommended VS Code extensions for EditorConfig and Prettier to format
-supported frontend files on save. Other editors can use the same `.editorconfig`
+Open `nextjs-frontend/` as your VS Code workspace and install the recommended
+extensions for EditorConfig and Prettier to format supported frontend files on save. Other editors can use the same `.editorconfig`
 and `.prettierrc.json` configuration. Prettier is pinned in the project dependencies.
 
 From `nextjs-frontend/`:
