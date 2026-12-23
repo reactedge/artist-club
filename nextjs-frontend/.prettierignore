@@ -1,0 +1,14 @@
+# Generated output, dependency metadata and third-party assets
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vercel/
+vendor/
+next-env.d.ts
+*.tsbuildinfo
+pnpm-lock.yaml
+package-lock.json
+.env*
+AGENTS.md

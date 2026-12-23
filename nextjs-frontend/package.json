@@ -8,7 +8,9 @@
     "test:widgets": "node test/widget-ssr.test.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@next/third-parties": "^16.5.2",
@@ -36,6 +38,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "prettier": "3.6.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

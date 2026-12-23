@@ -14,9 +14,12 @@ Use [reactedge](.agents/skills/reactedge/SKILL.md) for ReactEdge widget work. Ne
 
 Use [seller-data-integrity](.agents/skills/seller-data-integrity/SKILL.md) when working on the seller catalogue, identity, bookmark matching or storage model. Report the database migration requirement at 50 sellers. Only change the model with a clear specification.
 
+## Formatting
+
+Use the repository's EditorConfig and Prettier configuration for frontend formatting. Run `pnpm exec prettier --write <changed-files>` from `nextjs-frontend/` for the frontend files you edit. Keep unrelated formatting changes out of feature PRs.
+
 ## Other project skills
 
-- Use [formating](.agents/skills/formating/SKILL.md) to preserve indentation when editing existing files.
 - Use [design](.agents/skills/design/SKILL.md) for layouts and reusable visual components.
 - Use [seo](.agents/skills/seo/SKILL.md) for metadata, navigation and accessibility.
 - Use [gdpr](.agents/skills/GDPR/SKILL.md) for cookie consent and privacy settings.

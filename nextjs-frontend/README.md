@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Formatting
+
+Install the recommended VS Code extensions for EditorConfig and Prettier to format
+supported frontend files on save. Other editors can use the same `.editorconfig`
+and `.prettierrc.json` configuration. Prettier is pinned in the project dependencies.
+
+From `nextjs-frontend/`:
+
+```bash
+pnpm exec prettier --write src/app/page.tsx # Format a changed file
+pnpm exec prettier --check src/app/page.tsx # Check a changed file
+pnpm format                               # Format the entire frontend
+pnpm format:check                         # Check the entire frontend
+```
+
+Keep formatting limited to the files being edited in feature PRs. The whole-frontend
+check is available for a separate formatting baseline; it is not yet a deployment gate.
+ESLint remains responsible for code-quality checks.
+
 ## Contact form submissions
 
 The Contact us widget submits JSON to `POST /api/send/message`.
