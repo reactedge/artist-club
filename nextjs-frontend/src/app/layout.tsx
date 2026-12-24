@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: siteName,
-  description: "Discover local artists, makers and creative practices in Poole and Dorset.",
+  description: "Discover artists, makers and studios across the UK.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

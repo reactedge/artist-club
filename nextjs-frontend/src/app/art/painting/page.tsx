@@ -34,9 +34,9 @@ const mediums = [
 
 export const metadata = pageMetadata({
   path: "/art/painting",
-  title: "Painting in Poole and Dorset",
+  title: "Painting across the UK",
   description:
-    "Explore oil, acrylic, watercolour and gouache, and discover the people and places behind local painting.",
+    "Explore oil, acrylic, watercolour and gouache, and discover painters and their studios across the UK.",
 });
 
 export default function PaintingPage() {
@@ -55,11 +55,13 @@ export default function PaintingPage() {
         <section className="painting-hero" aria-labelledby="painting-title">
           <div className="artist-wrap painting-hero__grid">
             <div className="painting-hero__copy">
-              <p className="artist-eyebrow">Art form 01 · Poole + Dorset</p>
-              <TypographH1 id="painting-title">Painting<span>.</span></TypographH1>
+              <p className="artist-eyebrow">Art form 01 · UK painters</p>
+              <TypographH1 id="painting-title">
+                Painting<span>.</span>
+              </TypographH1>
               <p>
-                Follow colour from the first wash to the final layer. Explore the mediums,
-                then meet the people who make painting part of this place.
+                Follow colour from the first wash to the final layer. Explore the mediums, then meet
+                the painters who use them in studios across the UK.
               </p>
               <a className="artist-button" href="#mediums">
                 Explore the mediums <ArrowDownRight size={18} aria-hidden="true" />
@@ -112,12 +114,12 @@ export default function PaintingPage() {
                 want to return to, or bring painters and other makers together around a project.
               </p>
               <Link className="painting-map-link" href="/#artist-map">
-                Explore the local map <ArrowUpRight size={18} aria-hidden="true" />
+                Explore the UK artist map <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
             <aside className="painting-people__note">
-              <span>POOLE + DORSET</span>
-              <p>Local painter profiles and workshop locations will appear here as artists join.</p>
+              <span>UK PAINTERS</span>
+              <p>As painters join, you’ll find their profiles and workshop locations here.</p>
             </aside>
           </div>
         </section>
