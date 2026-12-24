@@ -3,10 +3,10 @@
     "mapTheme": "artist",
     "showListing": false,
     "defaultCenter": {
-      "lat": 54.8,
-      "lng": -3.5
+      "lat": 51.1,
+      "lng": -2.3
     },
-    "zoom": 4,
+    "zoom": 7,
     "country": "gb"
   },
   "translations": {
