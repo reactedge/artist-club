@@ -71,20 +71,20 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## ReactEdge widgets
 
-SellerFinder 2.0.0 is installed from npm and receives the homepage
-artist list through `DirectoryProvider`.
+SellerFinder 2.0.1 loads artists directly in the browser. Set
+`NEXT_PUBLIC_SELLERFINDER_URL=http://127.0.0.1:8100/members?directory=artmosaic`
+for local development. Use a public HTTPS endpoint that allows requests from
+the site in production. The map uses the URL set at build time.
 
 Edit site data in `src/app/reactedge/contracts/`. Keep FAQ filenames aligned
-with the Help menu IDs. The finder, listing and bookmarks use the
-Art Mosaic directory. Set `MEMBER_API_ORIGIN` on the Next.js server to the
-shared service origin (default `http://127.0.0.1:8100`). The homepage and
-same-origin GET `/api/members` read `/members?directory=artmosaic`. No client
+with the Help menu IDs. The homepage listing and GET `/api/members` read the
+same setting at server runtime, defaulting to the local URL above. No client
 parameters are forwarded. Validated snapshots last one hour per process,
 plus up to five minutes of service caching. A failed refresh allows retry.
 
 Set `NEXT_PUBLIC_GOOGLE_API_KEY` for the interactive map and
 `NEXT_PUBLIC_CLOUDFLARE_KEY` for contact verification before building.
-Without a map key the finder links to the artist listing.
+Without a map key or directory URL the finder links to the artist listing.
 
 Run `pnpm run build` followed by `pnpm run test:widgets` to check the
 generated HTML against a local test service. Append `?reactedge_mount=0` to inspect the package previews.

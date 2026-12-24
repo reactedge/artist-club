@@ -19,5 +19,5 @@
     "All specialities": "All art forms",
     "Filter results by speciality": "Filter artists by art form or medium"
   },
-  "integration": { "requires": ["googleMaps"] }
+  "integration": { "requires": ["googleMaps", "directoryApi"] }
 }

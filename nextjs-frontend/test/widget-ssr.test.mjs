@@ -30,7 +30,7 @@ async function listen(server) {
   return "http://127.0.0.1:" + server.address().port;
 }
 
-test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t => {
+test("homepage HTML and members endpoint share the Art Mosaic catalogue", async t => {
   const sellers = [
     { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2 },
     { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1 },
@@ -40,7 +40,7 @@ test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t
     assert.equal(request.url, "/members?directory=artmosaic");
     response.end(JSON.stringify(rows));
   });
-  process.env.MEMBER_API_ORIGIN = await listen(api);
+  process.env.NEXT_PUBLIC_SELLERFINDER_URL = (await listen(api)) + "/members?directory=artmosaic";
   t.after(() => api.close());
   const app = next({ dev: false });
   await app.prepare();

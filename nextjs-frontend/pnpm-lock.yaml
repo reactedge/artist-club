@@ -182,8 +182,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerfinder':
-        specifier: 2.0.0
-        version: 2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 2.0.1
+        version: 2.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerlisting':
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1453,8 +1453,8 @@ packages:
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@reactedge/sellerfinder@2.0.0':
-    resolution: {integrity: sha512-HzMrPFo92s8S7V02m6IWYQ3pl53nFbdZFy44yWNYXrbTRv3KbyflXLPBFcYKx5vifkBQJyZCV6gwePPrJyQ/bg==}
+  '@reactedge/sellerfinder@2.0.1':
+    resolution: {integrity: sha512-J7nyweGHrJLP4U+jMuGgUgrZfsH7VkY950FFkIAToywJfF+Cd2B3u4RwcgfGOAVHVmmrGBdYKBmcadm4l3tRMw==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -4898,7 +4898,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  '@reactedge/sellerfinder@2.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@reactedge/sellerfinder@2.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)

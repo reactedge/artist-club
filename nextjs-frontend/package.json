@@ -18,7 +18,7 @@
     "@reactedge/contactus": "1.0.0",
     "@reactedge/cookie-consent": "^1.2.0",
     "@reactedge/megamenu": "2.0.0",
-    "@reactedge/sellerfinder": "2.0.0",
+    "@reactedge/sellerfinder": "2.0.1",
     "@reactedge/sellerlisting": "1.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
