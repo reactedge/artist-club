@@ -10,6 +10,7 @@ const artist = z.object({
   website: z.httpUrl().nullish().transform(value => value ?? undefined),
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
+  featured: z.boolean().default(false),
   rating: z.number().min(0).max(5).optional(),
 });
 

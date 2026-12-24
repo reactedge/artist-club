@@ -234,37 +234,38 @@ body:has(.tc-home) .cookie-consent-reject:hover {
     color: var(--tc-action-hover);
 }
 
-/* ReactEdge renders the artist's website on the card but omits the catalogue ID. */
-.artist-results .reactedge-sellerlisting .sellerCard:has(> a[href="https://dorset-artist.uk/"]) {
-    grid-column: 1 / -1;
-    border-color: var(--artist-clay);
+.artist-results .artist-featured {
+    margin-bottom: 32px;
+    padding: 0;
+}
+
+.artist-results .artist-featured h2 {
+    font: 500 clamp(28px, 3vw, 40px) / 1.1 Georgia, serif;
+}
+
+.artist-results .artist-featured .tc-cards article {
+    border: 1px solid var(--artist-clay);
     border-top-width: 4px;
+    border-radius: 0;
     background: linear-gradient(115deg, white 45%, color-mix(in srgb, var(--artist-gold) 38%, white));
+}
 
-    &::before {
-        content: "Featured artist";
-        color: var(--artist-ink);
-        background: var(--artist-gold);
-        padding: 5px 10px;
-        margin: 0 6.5rem 4px 0;
-        font-size: 11px;
-        font-weight: 750;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-    }
+.artist-results .artist-featured h3 {
+    font: 500 clamp(32px, 4vw, 52px) / 1.1 Georgia, serif;
+}
 
-    & .sellerCategory {
-        min-height: 0;
-        padding-right: 0;
-    }
+.artist-results .artist-featured .tc-member-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
 
-    & h3 {
-        font: 500 clamp(32px, 5cqi, 52px) / 1.1 Georgia, serif;
-    }
-
-    & > p {
-        max-width: 65ch;
-    }
+.artist-results .artist-featured .tc-member-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--tc-action);
 }
 
 .artist-local {
