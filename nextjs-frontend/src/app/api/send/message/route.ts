@@ -1,3 +1,5 @@
+import { getArtists } from "@/app/directory/data/artists";
+
 const maxBodyBytes = 32 * 1024;
 
 function corsHeaders(request: Request) {
@@ -60,6 +62,38 @@ export async function POST(request: Request) {
     }
     if (!body) {
         return Response.json({ error: "Payload too large." }, { status: 413, headers });
+    }
+
+    // ContactUs posts only its configured form fields. Resolve the listing
+    // target here so the browser cannot supply a different business name.
+    const id = new URL(request.url).searchParams.get("artist");
+    if (id !== null) {
+      let payload;
+      try {
+        payload = JSON.parse(body.toString());
+      } catch {
+        return Response.json({ error: "Invalid listing enquiry." }, { status: 400, headers });
+      }
+      if (
+        typeof payload?.category !== "string" ||
+        !/^(report|claim)-/.test(payload.category) ||
+        !payload.fields ||
+        typeof payload.fields !== "object" ||
+        Array.isArray(payload.fields)
+      ) {
+        return Response.json({ error: "Invalid listing enquiry." }, { status: 400, headers });
+      }
+      const artists = await getArtists().catch(() => null);
+      const artist = artists?.find((item) => item.id === id);
+      if (!artist) {
+        return Response.json(
+          { error: "Listing unavailable." },
+          { status: artists ? 404 : 503, headers },
+        );
+      }
+      payload.fields.artistId = artist.id;
+      payload.fields.artistName = artist.name;
+      body = Buffer.from(JSON.stringify(payload));
     }
 
     const endpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;

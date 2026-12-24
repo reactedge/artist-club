@@ -1,3 +1,4 @@
+import ListingActions from "../ListingActions";
 import { BookmarkMinus } from "lucide-react";
 import { verificationNotice } from "../../data/artistDescription";
 import type { Artist } from "../../data/artists";
@@ -27,6 +28,7 @@ export default function SavedArtistCard({ artist, onRemove }: CardProps) {
           Visit {artist.name}
         </a>
       )}
+      <ListingActions artist={artist} />
     </article>
   );
 }

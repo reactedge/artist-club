@@ -1,6 +1,19 @@
 import {Parser} from 'htmlparser2';
 import {ContactError, type Enquiry} from './types';
 
+const reports = new Map([
+    ['report-incorrect', 'Incorrect business information'],
+    ['report-closed', 'Business no longer trading'],
+    ['report-removal', 'Request removal of this listing'],
+    ['report-other', 'Other issue'],
+]);
+
+const claims = new Map([
+    ['claim-owner', 'Business owner'],
+    ['claim-representative', 'Authorised representative'],
+    ['claim-authorised', 'Authority confirmed without a specified role'],
+]);
+
 export class ContactPayload {
     private static readonly categories = new Set([
         '', 'one-to-one', 'group', 'availability', 'general',
@@ -54,11 +67,28 @@ export class ContactPayload {
             throw new ContactError(400, 'message-too-long', 'Message too long');
         }
         this.validateTurnstileToken();
+        const reason = reports.get(category);
+        const role = claims.get(category);
+        if (role && fields.authorised !== 'true') {
+            throw new ContactError(400, 'missing-authorisation', 'Confirmation of authority is required');
+        }
+        if (reason || role) {
+            const artistId = this.cleanMessage(fields.artistId);
+            const artistName = this.cleanMessage(fields.artistName);
+            if (!artistId || !artistName || /[\n\t]/.test(artistId + artistName)) {
+                throw new ContactError(400, 'invalid-listing', 'Invalid listing');
+            }
+            const request = role
+                ? `Business claim: ${role}\nDeclaration: I confirm that I am authorised to represent this business.`
+                : `Issue: ${reason}`;
+            const details = `Listing: ${artistName} (ID: ${artistId})\n${request}`;
+            return {origin, category, name, email, message: `${details}\n\n${message}`};
+        }
         return {origin, category, name, email, message};
     }
 
     static isKnownCategory(category: string): boolean {
-        return ContactPayload.categories.has(category);
+        return ContactPayload.categories.has(category) || reports.has(category) || claims.has(category);
     }
 
     static isEmail(email: string): boolean {

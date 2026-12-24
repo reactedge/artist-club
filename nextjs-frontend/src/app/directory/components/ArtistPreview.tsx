@@ -1,3 +1,4 @@
+import ListingActions from "./ListingActions";
 import { verificationNotice } from "../data/artistDescription";
 import type { Artist } from "../data/artists";
 
@@ -14,6 +15,7 @@ export default function ArtistPreview({ artists }: { artists: Artist[] }) {
               <h3>{artist.name}</h3>
               <p>{artist.description}</p>
               {artist.website && <a href={artist.website}>Visit {artist.name}</a>}
+              <ListingActions artist={artist} />
             </li>
           ))}
         </ul>

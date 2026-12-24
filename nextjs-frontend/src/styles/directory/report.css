@@ -1,0 +1,80 @@
+.tc-listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--tc-divider);
+}
+a + .tc-listing-actions {
+  margin-top: 12px;
+}
+.artist-results :is(.sellerCard, article) .tc-listing-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0;
+  color: var(--tc-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.artist-results :is(.sellerCard, article) .tc-listing-actions .tc-claim {
+  color: var(--tc-action);
+}
+.artist-results :is(.sellerCard, article) .tc-listing-actions a:hover {
+  text-decoration: underline;
+}
+.tc-info .tc-report-copy {
+  overflow-wrap: anywhere;
+}
+.tc-columns:has(.tc-report-copy) .reactedge-contactus select {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  @supports (appearance: base-select) {
+    appearance: base-select;
+    overflow-wrap: anywhere;
+    padding: 12px;
+  }
+}
+.tc-report-business {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.tc-report-business input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--tc-border);
+  border-radius: 9px;
+  background: var(--tc-tint);
+  color: var(--tc-text);
+  font-weight: 600;
+}
+.tc-claim-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+.tc-claim-confirm input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  appearance: auto;
+  accent-color: var(--tc-action);
+}
+.tc-info .contact__field:has([data-field-name="authorised"]) {
+  display: none;
+}
+.tc-claim-confirm:has(~ div .reactedge-contactus):not(:has(~ div [data-contact-form])) {
+  display: none;
+}
+.tc-report-copy .typograph-h1 {
+  margin-bottom: 20px;
+}
