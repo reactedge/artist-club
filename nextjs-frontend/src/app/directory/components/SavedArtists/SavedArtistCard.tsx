@@ -1,4 +1,5 @@
 import { BookmarkMinus } from "lucide-react";
+import { verificationNotice } from "../../data/artistDescription";
 import type { Artist } from "../../data/artists";
 
 type CardProps = {
@@ -9,7 +10,10 @@ type CardProps = {
 export default function SavedArtistCard({ artist, onRemove }: CardProps) {
   return (
     <article>
-      <strong>{artist.category}</strong>
+      <div className="artist-card-heading">
+        <strong>{artist.category}</strong>
+        {!artist.verified && <div className="artist-notice">{verificationNotice}</div>}
+      </div>
       <h3>{artist.name}</h3>
       <p>{artist.description}</p>
       <button
