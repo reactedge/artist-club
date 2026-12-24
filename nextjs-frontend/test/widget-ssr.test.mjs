@@ -32,8 +32,9 @@ async function listen(server) {
 
 test("homepage HTML and members endpoint share the Art Mosaic catalogue", async t => {
   const sellers = [
-    { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2 },
+    { id: "artist-a", name: "A & B", category: "Painting", verified: true, lat: 50, lng: -2 },
     { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1 },
+    { id: "artist-c", name: "Studio C", category: "Glass", verified: false, lat: 52, lng: -1 },
   ];
   let rows = [sellers[0], sellers[0]];
   const api = createServer((request, response) => {
@@ -70,6 +71,11 @@ test("homepage HTML and members endpoint share the Art Mosaic catalogue", async 
     assert.match(id, /^[^|]+$/);
     assert.ok(html.includes(escapeText(name)), name);
   }
+  const cards = html.match(/<li class="sellerCard">.*?<\/li>/gs) ?? [];
+  assert.deepEqual(
+    cards.map((card) => card.includes("Not verified")),
+    [false, true, true],
+  );
   assert.equal(html.match(/class="reactedge-sellerlisting"/g)?.length, 1);
 });
 
