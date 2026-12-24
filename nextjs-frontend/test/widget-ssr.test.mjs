@@ -77,6 +77,77 @@ test("homepage HTML and members endpoint share the Art Mosaic catalogue", async 
     [false, true, true],
   );
   assert.equal(html.match(/class="reactedge-sellerlisting"/g)?.length, 1);
+  for (const [i, seller] of sellers.entries()) {
+    assert.ok(cards[i].includes(`href="/report?artist=${seller.id}"`));
+    assert.ok(cards[i].includes(`href="/claim?artist=${seller.id}"`));
+  }
+  const report = await fetch(origin + "/report?artist=artist-a");
+  const form = (await report.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(form, /Business name<input[^>]*readOnly=""[^>]*value="A &amp; B"/i);
+  assert.match(form, /data-contact-form/);
+  for (const reason of [
+    "Incorrect business information",
+    "Business no longer trading",
+    "Request removal of this listing",
+    "Other issue",
+  ]) {
+    assert.ok(form.includes(reason));
+  }
+  assert.doesNotMatch(form, /type="checkbox"|Business owner/);
+  const claim = await fetch(origin + "/claim?artist=artist-a");
+  const claimForm = (await claim.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(claimForm, /Business name<input[^>]*value="A &amp; B"/);
+  assert.match(claimForm, /Business owner/);
+  assert.match(claimForm, /Authorised representative/);
+  assert.match(claimForm, /type="checkbox"[^>]*required/);
+  assert.match(
+    claimForm,
+    /<option[^>]*>I confirm that I am authorised to represent this business\.<\/option>/,
+  );
+  assert.match(claimForm, /I confirm that I am authorised to represent this business\.<\/label>/);
+  assert.doesNotMatch(claimForm, /Incorrect business information/);
+  const missing = await fetch(origin + "/report?artist=missing");
+  assert.doesNotMatch(await missing.text(), /data-contact-form/);
+
+  let submitted;
+  const inbox = createServer(async (request, response) => {
+    let body = "";
+    for await (const chunk of request) body += chunk;
+    submitted = JSON.parse(body);
+    response.end("{}");
+  });
+  const previousEndpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
+  process.env.CONTACT_MESSAGE_SERVICE_URL = await listen(inbox);
+  t.after(() => {
+    inbox.close();
+    if (previousEndpoint === undefined) delete process.env.CONTACT_MESSAGE_SERVICE_URL;
+    else process.env.CONTACT_MESSAGE_SERVICE_URL = previousEndpoint;
+  });
+  const submit = (id, category = "report-closed", fields = {}) =>
+    fetch(origin + "/api/send/message?artist=" + id, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        category,
+        fields: { ...fields, artistName: "Wrong name", message: "Closed" },
+      }),
+    });
+  assert.equal((await submit("missing")).status, 404);
+  assert.equal(submitted, undefined);
+  assert.equal((await submit(sellers[0].id)).status, 204);
+  assert.deepEqual(submitted.fields, {
+    artistName: "A & B",
+    artistId: sellers[0].id,
+    message: "Closed",
+  });
+
+  assert.equal((await submit(sellers[1].id, "claim-owner", { authorised: "true" })).status, 204);
+  assert.deepEqual(submitted.fields, {
+    artistName: "Studio B",
+    artistId: sellers[1].id,
+    message: "Closed",
+    authorised: "true",
+  });
 });
 
 test("contact form renders once with all configured fields", () => {
