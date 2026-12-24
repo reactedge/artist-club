@@ -9,17 +9,20 @@ export default function Contact() {
   return (
     <>
       <div className="tc-copy tc-contact-copy">
-        <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
-        <TypographH1>Contact us<span>.</span></TypographH1>
-        <p>
-          Want to list your business or spotted an out-of-date phone number?
-          Send the Trader Club team a message.
+        <p className="tc-location">
+          <MapPin size={18} /> UK artist directory
         </p>
+        <TypographH1>
+          Contact us<span>.</span>
+        </TypographH1>
         <p>
-          For a quote or a booking, visit the trader’s website and contact
-          them directly.
+          We welcome artists and makers from across the UK. Get in touch to join Artist Club or
+          update your profile.
         </p>
-        <Link href="/#trades">Browse trades <ArrowRight size={18} /></Link>
+        <p>For commissions or studio visits, contact the artist directly through their website.</p>
+        <Link href="/#artists">
+          Browse artists <ArrowRight size={18} />
+        </Link>
       </div>
       <CardContent variant="brand" className="tc-contact-card" role="region" aria-labelledby="contact-title">
         <h2 className="brand-card__caption" id="contact-title">{contact.data.title}</h2>

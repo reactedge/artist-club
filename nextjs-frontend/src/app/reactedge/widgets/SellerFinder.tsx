@@ -9,7 +9,7 @@ import WidgetHost from "../WidgetHost";
 export default function SellerFinder({ styles }: { styles: string }) {
   const { artists } = useDirectory();
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
-  if (!apiKey || !artists?.length) return <a href="#artists">Browse local artists</a>;
+  if (!apiKey || !artists?.length) return <a href="#artists">Browse UK artists</a>;
   const contract = { ...config, data: { ...config.data, sellers: artists } };
   const runtime = { integrations: { googleMaps: { apiKey } } };
 

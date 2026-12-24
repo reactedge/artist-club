@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function SiteFooter() {
   return (
     <footer className="tc-wrap">
-      <span>© Artist Club · Poole, Dorset</span>
+      <span>© Artist Club · United Kingdom</span>
       <span>
         Powered by{" "}
         <a href="https://www.reactedge.net/">ReactEdge</a>

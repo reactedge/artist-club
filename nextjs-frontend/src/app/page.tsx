@@ -12,9 +12,9 @@ import "@/styles/artist-home.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Meet local artists in Poole and Dorset",
+  title: "Meet artists and makers across the UK",
   description:
-    "Discover the artists, makers and creative practices of Poole and Dorset, from painting and sculpture to ceramics, photography and more.",
+    "Find artists and makers across the UK. Explore painting, sculpture, ceramics and photography, and discover studios near you.",
 });
 
 export default async function Home() {

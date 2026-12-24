@@ -6,7 +6,7 @@ export default function IntroMap() {
     <figure className="artist-hero__map brand-card" id="artist-map">
       <SellerFinder />
       <figcaption className="brand-card__caption">
-        <span>POOLE + THE DORSET COAST</span>
+        <span>UK ARTIST MAP</span>
         <strong>
           <a href="#artists">Browse matching artists ↓</a>
         </strong>

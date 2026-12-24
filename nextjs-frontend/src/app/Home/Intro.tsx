@@ -7,14 +7,15 @@ export default function Intro() {
     <section className="artist-hero" aria-labelledby="artist-title">
       <div className="artist-wrap artist-hero__grid">
         <div className="artist-hero__copy tc-finder-intro">
-          <p className="artist-eyebrow">Poole · Dorset · Made here</p>
+          <p className="artist-eyebrow">Art · Craft · Made in the UK</p>
           <TypographH1 id="artist-title">
             Meet the artist
             <br />
             <em>behind the art.</em>
           </TypographH1>
           <p className="artist-hero__lede">
-            Find local artists, visit the places they work, and bring creative people together around your project.
+            Meet artists across England, Scotland, Wales and Northern Ireland. Visit their studios
+            or find someone to work with.
           </p>
           <a className="artist-button" href="#artists">
             Explore art forms{" "}

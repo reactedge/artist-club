@@ -4,7 +4,7 @@ import type { Artist } from "../data/artists";
 export default function ArtistPreview({ artists }: { artists: Artist[] }) {
   return (
     <div className="artist-results__widget">
-      <section className="reactedge-sellerlisting" aria-label="Local artists">
+      <section className="reactedge-sellerlisting" aria-label="UK artists">
         <ul className="sellerGrid">
           {artists.map(artist => (
             <li className="sellerCard" key={artist.id}>

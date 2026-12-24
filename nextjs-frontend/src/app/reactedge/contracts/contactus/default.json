@@ -1,7 +1,7 @@
 {
   "data": {
     "title": "Contact us",
-    "intro": "Need help finding a local trader, requesting a quote or listing your business? Send us a message and we’ll reply within one business day.",
+    "intro": "Need help finding an artist or joining the UK directory? Send us a message and we’ll reply within one business day.",
     "endpoint": "/api/send/message",
     "categories": [
       {
