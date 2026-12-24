@@ -53,3 +53,9 @@ export function connectSellerResults(sellers: readonly ListingSeller[], onSearch
     window.removeEventListener("reactedge:request-seller-results", publishInitialResults);
   };
 }
+
+export function toggleBookmark(sellerId: string) {
+  window.dispatchEvent(new CustomEvent("reactedge:bookmark-seller", {
+    detail: { sellerId },
+  }));
+}

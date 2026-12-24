@@ -32,8 +32,9 @@ async function listen(server) {
 
 test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t => {
   const sellers = [
-    { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2 },
-    { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1 },
+    { id: "artist-a", name: "A & B", category: "Painting", lat: 50, lng: -2, featured: true },
+    { id: "artist-b", name: "Studio B", category: "Ceramics", lat: 51, lng: -1, featured: false },
+    { id: "artist-c", name: "Studio C", category: "Art", lat: 52, lng: -1 },
   ];
   let rows = [sellers[0], sellers[0]];
   const api = createServer((request, response) => {
@@ -71,6 +72,10 @@ test("homepage HTML and finder endpoint share the Art Mosaic catalogue", async t
     assert.ok(html.includes(escapeText(name)), name);
   }
   assert.equal(html.match(/class="reactedge-sellerlisting"/g)?.length, 1);
+  const featured = html.match(/<section[^>]*aria-labelledby="featured-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(featured?.includes(escapeText(sellers[0].name)));
+  assert.ok(!featured?.includes(sellers[1].name));
+  assert.ok(!featured?.includes(sellers[2].name));
 });
 
 test("contact form renders once with all configured fields", () => {
