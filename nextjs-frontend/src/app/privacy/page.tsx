@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   path: "/privacy",
   title: "Privacy policy",
   description:
-    "Learn how Trader Club handles postcode searches, saved traders and contact messages, and how to manage your analytics choices.",
+    "Learn how Artist Club handles postcode searches, saved artists and contact messages, and how to manage your analytics choices.",
 });
 
 export default function PrivacyPage() {
