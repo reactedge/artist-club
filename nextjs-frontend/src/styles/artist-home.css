@@ -4,24 +4,6 @@
     font-family: var(--font-geist-sans), sans-serif;
 }
 
-body:has(.tc-home) .cookie-consent {
-    background: var(--artist-paper);
-    border-color: var(--tc-border);
-    box-shadow: 0 8px 32px var(--tc-shadow);
-}
-
-body:has(.tc-home) .cookie-consent-reject {
-    background: var(--artist-paper);
-}
-
-body:has(.tc-home) .cookie-consent-accept {
-    color: var(--artist-paper);
-}
-
-body:has(.tc-home) .cookie-consent-reject:hover {
-    background: var(--tc-tint);
-}
-
 .artist-page {
     overflow: hidden;
 }
