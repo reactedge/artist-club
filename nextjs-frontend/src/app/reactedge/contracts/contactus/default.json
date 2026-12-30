@@ -2,7 +2,6 @@
   "data": {
     "title": "Contact us",
     "intro": "Need help finding an artist or joining the UK directory? Send us a message and we’ll reply within one business day.",
-    "endpoint": "/api/send/message",
     "categories": [
       {
         "value": "general",

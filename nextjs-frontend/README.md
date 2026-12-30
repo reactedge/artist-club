@@ -41,18 +41,17 @@ ESLint remains responsible for code-quality checks.
 
 ## Contact form submissions
 
-The Contact us widget submits JSON to `POST /api/send/message`.
-Set `CONTACT_MESSAGE_SERVICE_URL` in the Next.js server environment to the full
-URL of the [Contact API submission endpoint](../contact-api/README.md), for example
-`http://localhost:8001/send/message` when running both services locally. The
-relay accepts JSON bodies up to 32 KiB and forwards them to the Contact API.
-The API validates the form and Turnstile token before sending the email.
-A successful upstream response returns HTTP 204 to the widget.
+The ReactEdge ContactUs widget posts contact, report and claim forms directly
+from the browser to the shared Python service. Before running Next.js or
+building the site, set `NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL` to the full
+submission URL shown in `.env.example` or to a local mock URL. The build
+requires an absolute HTTP or HTTPS URL. Set `NEXT_PUBLIC_CLOUDFLARE_KEY` to
+the public Turnstile site key.
 
-For a widget hosted on a different origin, set its `data.endpoint` to the
-absolute Next.js endpoint URL and set `NEXT_PUBLIC_CONTACT_MESSAGE_ALLOWED_ORIGIN` in
-Next.js to the exact page origin, such as `https://www.example.com`. This
-enables the JSON POST and its OPTIONS preflight for that origin.
+The service must allow the site origin for JSON POST and OPTIONS, verify
+Turnstile and route messages for the site hostname. Keep secrets there.
+Treat `artistId`, `artistName` and claim authorisation as user input and
+verify the listing before acting on a request.
 
 ## Learn More
 
