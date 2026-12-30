@@ -30,13 +30,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
 
-  deploy-contact-api:
-    needs: typecheck
-    uses: ./.github/workflows/deploy-contact-api.yml
-    secrets: inherit
-
   release:
-    needs: deploy-contact-api
+    needs: typecheck
     runs-on: ubuntu-latest
     environment: reactedge
 

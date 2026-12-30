@@ -3,10 +3,18 @@
 import { useState } from "react";
 import { Widget } from "@reactedge/contactus";
 import { WidgetComponent as Preview } from "@reactedge/contactus/ssr";
-import contact from "../contracts/contactus/default.json";
+import defaults from "../contracts/contactus/default.json";
 import WidgetHost from "../WidgetHost";
 
 const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_KEY ?? "";
+
+const contact = {
+  ...defaults,
+  data: {
+    ...defaults.data,
+    endpoint: process.env.NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL?.trim() || defaults.data.endpoint,
+  },
+};
 
 const reportCategories = [
   { value: "report-incorrect", label: "Incorrect business information" },
@@ -37,11 +45,13 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
           intro: claim
             ? "Choose an option and tell us how you’re connected to the business."
             : "Choose a reason and tell us what needs to change.",
-          endpoint: `${contact.data.endpoint}?artist=${encodeURIComponent(listing.id)}`,
           categories: claim ? claimCategories : reportCategories,
-          fields: claim
-            ? [...contact.data.fields, { name: "authorised", label: "Authorisation" }]
-            : contact.data.fields,
+          fields: [
+            ...contact.data.fields,
+            { name: "artistId", label: "Artist ID" },
+            { name: "artistName", label: "Business name" },
+            ...(claim ? [{ name: "authorised", label: "Authorisation" }] : []),
+          ],
         },
       }
     : contact;
@@ -51,6 +61,9 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
   }
 
   function prepareListing(form: Element) {
+    if (!listing) return;
+    syncField(form, "artistId", listing.id);
+    syncField(form, "artistName", listing.name);
     form.id = "listing-enquiry";
     const reason = form.querySelector("select");
     if (reason) reason.required = true;
@@ -62,7 +75,7 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
       {listing && (
         <label className="tc-report-business">
           Business name
-          <input form="listing-enquiry" name="artistName" value={listing.name} readOnly />
+          <input value={listing.name} readOnly />
         </label>
       )}
       {claim && (
@@ -72,7 +85,9 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
             form="listing-enquiry"
             required
             disabled={!ready}
-            onChange={(event) => syncAuthorisation(event.currentTarget)}
+            onChange={({ currentTarget }) =>
+              syncField(currentTarget.form, "authorised", currentTarget.checked ? "true" : "")
+            }
           />
           {declaration}
         </label>
@@ -89,12 +104,15 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
   );
 }
 
-// ContactUs accepts string fields only. Forward the checkbox state through
-// its controlled input so the API receives an explicit confirmation.
-function syncAuthorisation(checkbox: HTMLInputElement) {
-  const field = checkbox.form?.querySelector<HTMLInputElement>('[data-field-name="authorised"]');
+// ContactUs serialises only its controlled string fields.
+function syncField(
+  form: Element | null,
+  name: "artistId" | "artistName" | "authorised",
+  value: string,
+) {
+  const field = form?.querySelector<HTMLInputElement>(`[data-field-name="${name}"]`);
   if (!field) return;
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-  setter?.call(field, checkbox.checked ? "true" : "");
+  setter?.call(field, value);
   field.dispatchEvent(new Event("input", { bubbles: true }));
 }

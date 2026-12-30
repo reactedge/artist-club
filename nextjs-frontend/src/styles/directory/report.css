@@ -69,6 +69,8 @@ a + .tc-listing-actions {
   appearance: auto;
   accent-color: var(--tc-action);
 }
+.tc-info .contact__field:has([data-field-name="artistId"]),
+.tc-info .contact__field:has([data-field-name="artistName"]),
 .tc-info .contact__field:has([data-field-name="authorised"]) {
   display: none;
 }
