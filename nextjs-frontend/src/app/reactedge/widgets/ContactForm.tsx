@@ -7,13 +7,15 @@ import defaults from "../contracts/contactus/default.json";
 import WidgetHost from "../WidgetHost";
 
 const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_KEY ?? "";
+const endpoint = process.env.NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL?.trim();
+
+if (!endpoint || !URL.canParse(endpoint) || !/^https?:\/\//i.test(endpoint)) {
+  throw new Error("NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL must be an absolute HTTP or HTTPS URL");
+}
 
 const contact = {
   ...defaults,
-  data: {
-    ...defaults.data,
-    endpoint: process.env.NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL?.trim() || defaults.data.endpoint,
-  },
+  data: { ...defaults.data, endpoint },
 };
 
 const reportCategories = [

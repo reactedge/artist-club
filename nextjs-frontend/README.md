@@ -42,11 +42,11 @@ ESLint remains responsible for code-quality checks.
 ## Contact form submissions
 
 The ReactEdge ContactUs widget posts contact, report and claim forms directly
-from the browser to the shared Python service at
-`https://contact.reactedge.net/service/send/message`. Set
-`NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL` before building to override the
-endpoint, for example with a local mock. Set `NEXT_PUBLIC_CLOUDFLARE_KEY`
-to the public Turnstile site key.
+from the browser to the shared Python service. Before running Next.js or
+building the site, set `NEXT_PUBLIC_CONTACT_MESSAGE_SERVICE_URL` to the full
+submission URL shown in `.env.example` or to a local mock URL. The build
+requires an absolute HTTP or HTTPS URL. Set `NEXT_PUBLIC_CLOUDFLARE_KEY` to
+the public Turnstile site key.
 
 The service must allow the site origin for JSON POST and OPTIONS, verify
 Turnstile and route messages for the site hostname. Keep secrets there.
